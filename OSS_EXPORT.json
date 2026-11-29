@@ -1,0 +1,12 @@
+{
+  "schema": "ato.oss-export/1",
+  "source_commit": "12844e7d3b85ca1626cd670b118b26d74f348c2b",
+  "manifest_sha256": "6aea42624200290f1d38b2ae26b5e567fc504c27e75364a2de3725368e95b35b",
+  "exporter_version": 1,
+  "file_count": 385,
+  "license": "MPL-2.0",
+  "license_file": "oss/LICENSE",
+  "license_state": "declared",
+  "publishable": true,
+  "blockers": []
+}

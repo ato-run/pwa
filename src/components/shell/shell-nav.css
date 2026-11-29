@@ -1,0 +1,114 @@
+/*
+ * The shell header: brand, primary navigation and the right-aligned actions.
+ * Both headers render this markup — the hosted GalleryHeader and the
+ * self-hosted CoreHeader in ShellHeader.tsx — so its layout lives with the
+ * shared component instead of with Discover, its old only importer.
+ */
+.app-shell:has(.gallery-header--discovery) { --gallery-header-height: 64px; }
+.gallery-header--discovery { --gallery-header-height: 64px; gap: 16px; border-bottom: 1px solid var(--border-subtle); box-shadow: none; }
+.discovery-header-nav { display: flex; gap: 8px; margin-left: 16px; }
+.discovery-header-nav :is(button, a) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--fg-secondary); font: inherit; white-space: nowrap; border-radius: 8px; box-shadow: none; text-decoration: none; }
+.discovery-header-nav :is(button, a)[aria-current="page"] { color: var(--fg); font-weight: 600; background: var(--bg-elevated); }
+.gallery-header--discovery :is(button, input):focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 2px; }
+@media (max-width: 899px) {
+  .gallery-header--discovery { gap: 4px; padding: 0 8px; }
+  .discovery-header-nav { gap: 0; margin-left: 0; }
+  .discovery-header-nav :is(button, a) { gap: 5px; padding: 0 8px; font-size: 12px; }
+  .gallery-header--discovery .gallery-header-actions { gap: 4px; }
+}
+@media (max-width: 600px) {
+  .gallery-header--discovery .gallery-header-brand { padding: 0; min-width: 40px; }
+  .gallery-header--discovery .ato-logo-wordmark { display: inline; }
+  .gallery-header--discovery .gallery-avatar-btn { width: 36px; height: 36px; }
+}
+@media (max-width: 899px) {
+  .app-shell:has(.gallery-header--discovery) { --gallery-header-height: 48px; }
+  .gallery-header.gallery-header--discovery { --gallery-header-height: 48px; height: 48px; min-height: 48px; display: flex; gap: 1px; padding: 0 4px; position: static; }
+  .gallery-header--discovery .gallery-header-brand { min-width: 52px; min-height: 44px; margin: 0; padding: 0; gap: 6px; flex-shrink: 0; }
+  .gallery-header--discovery .ato-logo-wordmark { display: inline; }
+  .gallery-header--discovery .gallery-header-brand :is(svg, img) { width: 19px; height: 19px; }
+  .gallery-header--discovery .gallery-header-actions { display: flex; gap: 2px; }
+  .discovery-header-nav { margin: 0; gap: 0; }
+  .discovery-header-nav :is(button, a) { width: 40px; min-height: 44px; padding: 0; justify-content: center; }
+  .discovery-header-nav :is(button, a) span { display: none; }
+  .gallery-header--discovery .gallery-avatar-btn { width: 36px; height: 36px; }
+  .discovery-header-nav :is(button, a) { width: auto; padding: 0 8px; }
+  .discovery-header-nav :is(button, a) .discovery-nav-desktop-label, .discovery-header-nav :is(button, a) > span:only-of-type { display: inline; }
+}
+
+/* Header: 8px rhythm, 40px tabs (44px hit area), a rectangular Sign in. */
+.gallery-header--discovery { gap: var(--ato-space-2); padding-inline: var(--ato-space-6); border-bottom: 1px solid var(--ato-line-card); }
+.gallery-header--discovery .gallery-header-brand { gap: var(--ato-space-2); margin-right: var(--ato-space-2); }
+.gallery-header--discovery .discovery-header-nav { gap: var(--ato-space-2); margin: 0; }
+.gallery-header--discovery .discovery-header-nav :is(button, a) { position: relative; width: auto; height: 40px; min-height: 0; gap: var(--ato-space-2); padding: 0 var(--ato-space-3); border-radius: var(--ato-radius-control); color: var(--ato-ink-secondary); font-size: var(--ato-text-small); font-weight: 500; }
+.gallery-header--discovery .discovery-header-nav :is(button, a)::before { content: ""; position: absolute; inset: -2px 0; }
+.gallery-header--discovery .discovery-header-nav :is(button, a):hover { background: var(--ato-surface-subtle); color: var(--ato-ink); }
+.gallery-header--discovery .discovery-header-nav :is(button, a)[aria-current="page"] { background: var(--ato-nav-current, #eef1f5); color: var(--ato-ink); font-weight: 600; }
+.gallery-header--discovery .discovery-header-nav :is(button, a):focus-visible { outline: none; box-shadow: var(--ato-focus-ring); }
+.gallery-header--discovery .discovery-header-nav :is(button, a) span { display: inline; }
+.gallery-header--discovery .discovery-header-nav :is(button, a) .discovery-nav-mobile-label { display: none; }
+.gallery-header--discovery .gallery-header-actions { gap: var(--ato-space-2); }
+.gallery-header--discovery .ato-button--secondary { width: auto; min-width: 0; height: 40px; min-height: 0; padding: 0 var(--ato-space-4); border-radius: var(--ato-radius-control); font-size: var(--ato-text-small); flex-shrink: 0; }
+@media (max-width: 600px) {
+  .gallery-header--discovery { gap: var(--ato-space-1); padding-inline: var(--ato-space-3); }
+  .gallery-header--discovery .gallery-header-brand { margin-right: 0; }
+  .gallery-header--discovery .discovery-header-nav { gap: var(--ato-space-1); }
+  .gallery-header--discovery .discovery-header-nav :is(button, a) { padding: 0 var(--ato-space-2); gap: 6px; font-size: 13px; }
+  .gallery-header--discovery .ato-button--secondary { padding: 0 var(--ato-space-3); font-size: 13px; }
+}
+
+/* Phone header: one row at every width below 900. Brand, Library and the
+   account are all reachable without a second row of navigation; every
+   control keeps a 44px touch target. */
+@media (max-width: 899px) {
+  .app-shell:has(.gallery-header--discovery) { --gallery-header-height: 56px; }
+  .gallery-header.gallery-header--discovery { --gallery-header-height: 56px; position: relative; height: 56px; min-height: 56px; flex-wrap: nowrap; align-items: center; gap: 2px; padding: 0 8px; }
+  .gallery-header--discovery .gallery-header-brand { order: 1; flex: 0 0 auto; height: 44px; min-width: 44px; min-height: 44px; margin: 0; padding: 0 4px; }
+  .gallery-header--discovery .discovery-header-nav { order: 2; flex: 0 1 auto; display: flex; align-items: center; height: 44px; margin: 0 0 0 2px; gap: 2px; }
+  .gallery-header--discovery .discovery-header-nav :is(button, a) { width: auto; min-width: 44px; height: 44px; min-height: 44px; gap: 6px; padding: 0 8px; border-radius: 10px; font-size: 13px; }
+  .gallery-header--discovery .discovery-header-nav :is(button, a) svg { display: inline; }
+  .gallery-header--discovery .discovery-header-nav :is(button, a) span { display: inline; }
+  .gallery-header--discovery .discovery-header-nav :is(button, a) .discovery-nav-mobile-label { display: none; }
+  .gallery-header--discovery .gallery-header-actions { order: 3; flex: 0 0 auto; margin-left: auto; gap: 2px; height: 44px; }
+  .gallery-header--discovery .gallery-avatar-btn { width: 44px; height: 44px; }
+  .gallery-header--discovery .gallery-signin-btn { height: 44px; }
+}
+
+/* Phones: the nav keeps its compass/library icons, so the row fits without
+   spending width on two labels. */
+@media (max-width: 599px) {
+  .gallery-header--discovery .discovery-header-nav :is(button, a) { width: 44px; padding: 0; justify-content: center; }
+  .gallery-header--discovery .discovery-header-nav :is(button, a) span { display: none; }
+  .gallery-header--discovery .discovery-header-nav a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; }
+}
+
+/* Phones held sideways: one header row, so the app keeps its height. */
+@media (max-width: 899px) and (max-height: 500px) {
+  .app-shell:has(.gallery-header--discovery) { --gallery-header-height: 52px; }
+  .gallery-header.gallery-header--discovery { --gallery-header-height: 52px; min-height: 52px; flex-wrap: nowrap; align-items: center; }
+  .gallery-header--discovery .discovery-header-nav { order: 2; flex: 0 0 auto; height: 52px; align-items: center; margin-left: 8px; }
+  .gallery-header--discovery .gallery-header-actions { order: 3; }
+}
+
+/* 44px touch targets for the small controls; visuals stay the same size. */
+.discovery-header-nav :is(button, a) { min-width: 44px; }
+@media (max-width: 399px) {
+  .gallery-header.gallery-header--discovery { gap: 0; padding: 0 4px; }
+}
+
+/* The narrowest phones (320px) were 7px short: tighten the Sign in button's
+   own padding instead of hiding it or its label. */
+@media (max-width: 340px) {
+  .gallery-header--discovery .gallery-signin-btn { padding: 0 8px; }
+}
+
+/* Desktop header entries were 40/42px. */
+@media (min-width: 900px) {
+  .gallery-header--discovery .discovery-header-nav :is(button, a) { height: 44px; min-height: 44px; }
+}
+
+/* The brand already links to Library; leave room for the full wordmark on
+   narrow phones. */
+@media (max-width: 374px) {
+  .gallery-header--discovery .discovery-header-nav a[aria-label] { display: none; }
+}

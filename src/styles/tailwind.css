@@ -1,0 +1,168 @@
+/*
+ * Tailwind for the ported Ato Runs / Discover screens.
+ *
+ * The PWA's globals.css has UNLAYERED element rules (button/a/input/ul resets,
+ * etc.). Unlayered CSS always beats layered CSS, so those would override
+ * Tailwind's `@layer utilities` (padding/border/background) on the ported
+ * components and break their layout. To fix this without touching globals.css,
+ * we import it into a `globals` cascade layer ranked BELOW utilities — so the
+ * runs components' utilities win, while the rest of the PWA (which uses no
+ * Tailwind classes) is unaffected.
+ *
+ * Preflight (Tailwind's base reset) is still excluded so the PWA's own element
+ * defaults stay intact.
+ */
+@layer globals, theme, base, components, utilities;
+/* Same-origin, hashed WOFF2 assets; browsers request only used Unicode ranges. */
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+@import "@fontsource-variable/outfit/wght.css";
+@import "./globals.css" layer(globals);
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+:root {
+  /* Light / Dark / System (src/theme/theme.ts sets data-theme before the
+     first paint). These are the light values; the dark set below swaps the
+     same semantic tokens, so components never carry their own palette.
+     Media surfaces (terminal, player letterbox, remote software viewports)
+     own their own dark presentation, and app frames stay light. */
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --bg-card: #ffffff;
+  --bg-elevated: #f8fafc;
+  --fg: #0f172a;
+  --fg-secondary: #475569;
+  --fg-tertiary: #94a3b8;
+  --accent: #da0d5e;
+  --accent-soft: #fdeef3;
+  --accent-strong: #ff8a5c;
+  --border: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  /* Raised fills inside dialogs (details actions, tab rail). */
+  --bg-secondary: #f3f4f7;
+  /* Success fills (saved toast). */
+  --success-soft: #e3f4e6;
+  --success-ink: #23793a;
+
+  /* ── Discovery visual system (Home / Run redesign) ──
+     Canvas + coral/violet accents from the design reference. Kept alongside
+     the slate tokens above (which the ported Tailwind components use) so the
+     two systems share one source of truth. */
+  /* Pure-white canvas; card boundaries come from --line borders + shadows. */
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --ink: #111827;
+  --muted: #667085;
+  --line: #dfe4ec;
+
+  --ato-coral: #da0d5e;
+  --ato-coral-hover: #e64f6b;
+  --accent-magenta: #d946ef;
+  --accent-violet: #7c3aed;
+  --accent-blue: #4f7cff;
+
+  /* ── Brand gradient (2026-08-04) — the favicon's "A" stroke is NOT one
+     color: it runs coral-pink (#da0d5e) → amber (#ffbd59). --brand-gradient
+     is the full sweep; --brand-* are sampled stops for solid-color contexts
+     (text, chips, soft fills) where a gradient would be illegible. */
+  --brand-300: #ffbd59;
+  --brand-400: #ff8a5c;
+  --brand-500: #e64f6b;
+  --brand-600: #da0d5e;
+  --brand-700: #a5114c;
+  --brand-gradient: linear-gradient(120deg, #da0d5e 0%, #e64f6b 45%, #ff8a5c 75%, #ffbd59 100%);
+  --brand-soft: rgba(218, 13, 94, 0.12);
+  --brand-border: rgba(218, 13, 94, 0.4);
+
+  --radius-search: 24px;
+  --radius-featured: 18px;
+  --radius-card: 16px;
+  --radius-button: 10px;
+
+  /* Text color drawn ON a --fg-filled CTA (RunsViewport Run buttons). */
+  --cta-fg: #ffffff;
+
+  /* ── Gallery tokens (DESIGN.md §CSS token mapping) ──
+     The gallery shell/palette markup (gallery-, palette-, openapps-
+     prefixed classes) always reads these. Since 2026-08-25 the app is
+     pinned to the light theme — the former [data-theme="ato-dark"] dark
+     scope (system-gated via prefers-color-scheme) was removed, so these
+     light values are the only ones. */
+  --bg-deep: #eef1f5;
+  --surface-hover: #f1f5f9;
+  --surface-active: #e2e8f0;
+  --fg-hover: #000000;
+  --fg-inverse: #ffffff;
+  --accent-hover: var(--accent-strong);
+  --border-strong: #cbd5e1;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --overlay: rgba(15, 23, 42, 0.45);
+  --focus-ring: #db135e;
+
+  /* App Page media player chrome. The letterbox stays dark under the pinned
+      light theme — the overlay text and bar controls drawn on it are
+      white-alpha. Neutral, not blue-tinted
+      (DESIGN.md §Palette rules: 基本UIはニュートラルのみ). */
+  --player-stage: #0b0b0c;
+  --player-chrome: #131314;
+
+  /* Shadow tint, as raw channels so callers pick their own alpha. */
+  --shadow-ink: 17, 24, 39;
+}
+
+/* Dark: the same neutral background as the static pages, with raised surfaces
+   and readable text. App content retains its own colours. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #080808;
+  --bg-card: #141414;
+  --bg-elevated: #1c1c1c;
+  --fg: #f5f5f5;
+  --fg-secondary: #c2c2c2;
+  --fg-tertiary: #a3a3a3;
+  --accent: #ff6b97;
+  --accent-soft: #3a1f2c;
+  --accent-strong: #ff8a5c;
+  --border: #454545;
+  --border-subtle: #303030;
+  --bg-secondary: #1c1c1c;
+  --success-soft: #16301f;
+  --success-ink: #6ee7a0;
+
+  --canvas: #080808;
+  --surface: #141414;
+  --ink: #f5f5f5;
+  --muted: #c2c2c2;
+  --line: #454545;
+
+  --ato-coral: #ff6b97;
+  --brand-soft: rgba(255, 107, 151, 0.16);
+  --brand-border: rgba(255, 107, 151, 0.45);
+  --cta-fg: #080808;
+
+  --bg-deep: #050505;
+  --surface-hover: #292929;
+  --surface-active: #333333;
+  --fg-hover: #ffffff;
+  --fg-inverse: #080808;
+  --border-strong: #666666;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --focus-ring: #ff6b97;
+  --shadow-ink: 0, 0, 0;
+}
+
+/* Legacy-layer components that set their own colours. */
+:root[data-theme="dark"] body { background: var(--bg); color: var(--fg); }
+:root[data-theme="dark"] .gallery-header { --header-fg: #f5f5f5; --header-muted: #c2c2c2; }
+:root[data-theme="dark"] .app-details-like[aria-pressed="true"] { color: #ff8fb1; background: #3a1f2c; }
+
+/* Match the unlayered workspace chrome on Discover and Library routes. */
+.gallery-header .discovery-header-nav button[aria-current="page"] { color: var(--fg); font-weight: 700; background: var(--surface-hover); }

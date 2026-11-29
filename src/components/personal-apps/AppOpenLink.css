@@ -1,0 +1,14 @@
+/* The self-hosted open control is a form, because the host grants the app
+   session by POST. The form itself is layout-neutral: the control sits exactly
+   where its caller drew it — in the tile, in the details header, or as a
+   context-menu row. */
+.app-open-form {
+  display: contents;
+}
+
+/* A context-menu row's hairline is a sibling rule on .ios-ctx-item. The form
+   wrapper means the row after "Open" is no longer an adjacent sibling of a
+   row, so it gets the separator directly. */
+.ios-ctx-menu > .app-open-form + .ios-ctx-item {
+  box-shadow: inset 0 0.5px 0 var(--border);
+}

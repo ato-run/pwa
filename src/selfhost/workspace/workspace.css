@@ -1,0 +1,708 @@
+/* The self-hosted workspace under the one shared header: a vertical tab rail
+   beside the route's screen on a desktop, and a bottom Dock with a switch
+   sheet on a phone. Both read the same tab state; only the chrome differs. */
+
+.app-shell--workspace .main-content__body {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.workspace {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 100%;
+}
+
+/* ── The rail ─────────────────────────────────────────────────────────── */
+.workspace-rail {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 8px;
+  width: 60px;
+  height: calc(100vh - var(--gallery-header-height, 80px));
+  padding: 10px 8px;
+  border-right: 1px solid var(--border);
+  background: var(--bg-card);
+  overflow-y: auto;
+  transition:
+    width 120ms ease,
+    margin-right 120ms ease;
+}
+
+.workspace-rail--expanded {
+  width: 216px;
+}
+
+/* The hover preview of section "expand on hover": the same 216px layout, but
+   its negative margin keeps the rail's box in the flex row at the collapsed
+   60px, so the preview overlays the content instead of moving it. */
+.workspace-rail--peek {
+  width: 216px;
+  margin-right: -156px;
+  z-index: 10;
+  box-shadow: 2px 0 12px rgb(15 23 42 / 12%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-rail {
+    transition: none;
+  }
+}
+
+.workspace-rail-top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.workspace-rail--expanded .workspace-rail-top {
+  justify-content: flex-start;
+}
+
+.workspace-rail-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg-secondary);
+  cursor: pointer;
+}
+
+.workspace-rail-toggle:hover {
+  background: var(--bg-elevated);
+  color: var(--fg);
+}
+
+.workspace-rail-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+
+.workspace-rail-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.workspace-rail-group + .workspace-rail-group {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.workspace-rail-group-title {
+  padding: 2px 10px 6px;
+  color: var(--fg-tertiary);
+  font: 600 11px/1.2 var(--font-sans, system-ui);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workspace-tab-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-secondary);
+  touch-action: manipulation;
+}
+
+.workspace-tab-row--selected {
+  background: var(--bg-elevated);
+  color: var(--fg);
+}
+
+.workspace-tab-row--dragging {
+  z-index: 2;
+  opacity: 0.9;
+  background: var(--bg-elevated);
+  box-shadow: 0 6px 18px rgb(15 23 42 / 12%);
+}
+
+.workspace-tab {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.workspace-rail:not(.workspace-rail--expanded) .workspace-tab {
+  justify-content: center;
+}
+
+.workspace-tab-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+}
+
+.workspace-tab-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.workspace-tab-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  padding-right: 4px;
+}
+
+/* A row shows its actions only when they apply to it: the selected tab, the
+   row under the pointer, or a row holding keyboard focus. A hidden action is
+   not a tab stop either. */
+.workspace-tab-row:not(.workspace-tab-row--selected):not(:hover):not(:focus-within)
+  .workspace-tab-actions {
+  display: none;
+}
+
+/* The open-in-browser button is a form (it posts to the host); the form has to
+   be transparent to the row's flex layout. */
+.workspace-tab-actions .workspace-browser-open,
+.workspace-sheet-menu-list .workspace-browser-open {
+  display: contents;
+}
+
+.workspace-tab-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fg-tertiary);
+  cursor: pointer;
+}
+
+.workspace-tab-action:hover {
+  background: var(--bg-card);
+  color: var(--fg);
+}
+
+.workspace-rail-add {
+  position: relative;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.workspace-rail--expanded .workspace-rail-add {
+  display: flex;
+}
+
+.workspace-rail-add-menu {
+  position: absolute;
+  bottom: 0;
+  left: 44px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  box-shadow: 0 10px 30px rgb(15 23 42 / 14%);
+}
+
+.workspace-rail-add-item {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.workspace-rail-add-item:hover {
+  background: var(--bg-elevated);
+}
+
+/* ── The selected tab's panel ─────────────────────────────────────────── */
+.workspace-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.workspace-content--fills {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--gallery-header-height, 80px));
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* A tab's screen stays mounted while another tab is selected: `hidden` has to
+   beat the panel's own display and every mobile rule that sizes it. */
+.workspace .workspace-content[hidden] {
+  display: none;
+}
+
+.workspace-pane {
+  flex: 1;
+  min-height: 0;
+  padding: 32px 36px;
+}
+
+.workspace-content--fills > .workspace-pane {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow-y: auto;
+}
+
+.workspace-pane--routed {
+  padding: 0;
+}
+
+.workspace-pane--padded {
+  padding: 32px 36px;
+}
+
+.workspace-pane-title {
+  margin: 0 0 8px;
+  color: var(--fg);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.workspace-guidance {
+  margin: 0;
+  max-width: 640px;
+  color: var(--fg-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.workspace-status {
+  margin: 0;
+  color: var(--fg-secondary);
+  font-size: 14px;
+}
+
+/* ── One app tab ──────────────────────────────────────────────────────── */
+.workspace-app {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.workspace-app-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg-card);
+}
+
+.workspace-app-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--bg-card);
+}
+
+.workspace-app-pane {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px;
+  background: var(--bg-card);
+  text-align: center;
+}
+
+.workspace-app-pane-name {
+  margin: 0;
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.workspace-app-fallback {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px;
+  text-align: center;
+}
+
+.workspace-app-fallback p {
+  margin: 0;
+  color: var(--fg-secondary);
+  font-size: 14px;
+}
+
+.workspace-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ── The mobile Dock ──────────────────────────────────────────────────── */
+.workspace-dock {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 2px;
+  padding: 6px max(10px, env(safe-area-inset-right))
+    calc(6px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
+  box-shadow: 0 -6px 20px rgb(15 23 42 / 8%);
+}
+
+.workspace-dock-item {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  max-width: 104px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.workspace-dock-item:hover {
+  background: var(--bg-elevated);
+  color: var(--fg);
+}
+
+.workspace-dock-item[aria-current="page"] {
+  background: var(--bg-elevated);
+  color: var(--fg);
+}
+
+.workspace-dock-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.workspace-dock-label {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ── The mobile switch sheet ──────────────────────────────────────────── */
+.workspace-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: env(safe-area-inset-top);
+  background: rgb(15 23 42 / 45%);
+}
+
+.workspace-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  max-height: min(80vh, 720px);
+  margin: 0 auto;
+  border-radius: 18px 18px 0 0;
+  background: var(--bg-card);
+  color: var(--fg);
+  box-shadow: 0 -20px 60px rgb(15 23 42 / 24%);
+  outline: none;
+}
+
+.workspace-sheet-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 12px 10px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.workspace-sheet-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.workspace-sheet-close,
+.workspace-sheet-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg-secondary);
+  cursor: pointer;
+}
+
+.workspace-sheet-close:hover,
+.workspace-sheet-action:hover {
+  background: var(--bg-elevated);
+  color: var(--fg);
+}
+
+.workspace-sheet-groups {
+  min-height: 0;
+  padding: 4px 0 calc(12px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+
+.workspace-sheet-group + .workspace-sheet-group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.workspace-sheet-group-title {
+  margin: 0;
+  padding: 12px 18px 4px;
+  color: var(--fg-tertiary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.workspace-sheet-list {
+  margin: 0;
+  padding: 0 8px;
+}
+
+.workspace-sheet-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 10px;
+}
+
+.workspace-sheet-switch {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.workspace-sheet-switch:hover,
+.workspace-sheet-switch[aria-current="page"] {
+  background: var(--bg-elevated);
+}
+
+.workspace-sheet-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.workspace-sheet-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.workspace-sheet-check {
+  flex: 0 0 auto;
+  color: var(--fg);
+}
+
+.workspace-sheet-menu {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.workspace-sheet-menu-list {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 168px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  box-shadow: 0 10px 30px rgb(15 23 42 / 18%);
+}
+
+/* A row in the upper half of the list drops its menu below it: rising, it
+   would sit under the sheet's header (2026-11-23). */
+.workspace-sheet-menu-list--below {
+  top: calc(100% + 4px);
+  bottom: auto;
+}
+
+.workspace-sheet-menu-item {
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.workspace-sheet-menu-item:hover {
+  background: var(--bg-elevated);
+}
+
+/* A visible focus ring on every control of the Dock and the sheet, on any
+   theme: the shared :focus-visible rule is a dark outline that disappears on
+   the elevated dark surfaces this chrome sits on. */
+.workspace-dock-item:focus-visible,
+.workspace-sheet-switch:focus-visible,
+.workspace-sheet-close:focus-visible,
+.workspace-sheet-action:focus-visible,
+.workspace-sheet-menu-item:focus-visible {
+  outline: 2px solid var(--accent, var(--fg));
+  outline-offset: 2px;
+}
+
+/* The Dock and the sheet belong to the mobile workspace: a desktop window
+   never shows them, even if a stale flag would have rendered them. */
+@media (min-width: 761px) {
+  .workspace-dock,
+  .workspace-sheet-backdrop {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .workspace-rail {
+    display: none;
+  }
+
+  /* Apps take the whole width: the shell's mobile padding is for screens that
+     read as a centred page, not for a workspace tab. */
+  .app-shell--gallery.app-shell--workspace
+    .main-content:not(.main-content--bleed)
+    > .main-content__body {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .workspace--mobile .workspace-content {
+    width: 100%;
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+
+  /* The selected screen gets exactly the space between the header and the
+     Dock: an App's frame fills it and a pane scrolls inside it. With
+     `height: auto` an App's iframe had no height to fill and fell back to
+     the 150px default, so Grist or Gatus showed in a short strip (2026-11-23). */
+  .workspace--mobile .workspace-content--fills {
+    height: calc(100vh - var(--gallery-header-height, 56px) - 72px);
+    height: calc(
+      100svh - var(--gallery-header-height, 56px) - 72px -
+        env(safe-area-inset-bottom)
+    );
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .workspace-pane {
+    padding: 20px 16px;
+  }
+
+  .workspace-content--fills > .workspace-pane {
+    overflow-y: auto;
+  }
+}

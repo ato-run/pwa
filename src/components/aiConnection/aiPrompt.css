@@ -1,0 +1,75 @@
+/* The "Use with AI" confirmation/explanation toast and the manual-copy
+   fallback. The toast is fixed so the same component can be shown from inside
+   the app details dialog, which lives in the browser's top layer. */
+.ai-prompt-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 2100;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--fg, #111827);
+  color: var(--bg, #ffffff);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(10, 10, 10, 0.24);
+  transform: translateX(-50%);
+}
+
+/* A modal <dialog>: the browser puts it above the app details sheet, whose
+   own dialog it can open from. */
+.ai-prompt-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 20px;
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 14px;
+  background: var(--surface, #ffffff);
+  color: var(--ink, #111827);
+  box-shadow: 0 20px 60px rgba(10, 10, 10, 0.4);
+}
+
+.ai-prompt-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ai-prompt-dialog::backdrop {
+  background: rgba(10, 10, 10, 0.55);
+}
+
+.ai-prompt-dialog h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.ai-prompt-dialog p {
+  margin: 0;
+  color: var(--muted, #4b5563);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ai-prompt-text {
+  flex: 1;
+  width: 100%;
+  min-height: 220px;
+  padding: 10px 12px;
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 10px;
+  background: var(--bg-secondary, #f3f4f7);
+  color: var(--fg, #111827);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.ai-prompt-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+}

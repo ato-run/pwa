@@ -1,0 +1,1025 @@
+/* Settings owns its layout without changing the product's shared tokens. */
+.app-shell--settings .main-content__body {
+  width: 100%;
+  max-width: 1280px;
+  margin: auto;
+  padding: 0 32px;
+}
+.settings-workspace {
+  display: block;
+  max-width: 850px;
+  margin-inline: auto;
+  width: 100%;
+  min-height: calc(100vh - 76px);
+  color: var(--fg);
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.settings-content {
+  min-width: 0;
+  max-width: 850px;
+  padding: 36px 0 40px;
+}
+.settings-page {
+  min-width: 0;
+}
+.settings-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  color: var(--fg-secondary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+.settings-page-heading {
+  margin-bottom: 32px;
+}
+.settings-page-heading h1 {
+  font:
+    600 32px/1.2 Outfit,
+    sans-serif;
+  letter-spacing: -0.7px;
+  margin: 0 0 10px;
+}
+.settings-page-heading p,
+.settings-description {
+  color: var(--fg-secondary);
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 8px 0 16px;
+}
+.settings-section {
+  margin: 0 0 36px;
+}
+.settings-section > header {
+  margin: 0 0 20px;
+}
+.settings-section h2,
+.settings-workspace .settings-group-label {
+  margin: 0;
+  font:
+    600 17px/1.4 Outfit,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg);
+}
+.settings-section h3 {
+  font:
+    600 17px Outfit,
+    sans-serif;
+}
+.setting-navigation-row.settings-index-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+  min-height: 84px;
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  border-radius: 0;
+  color: var(--fg);
+  cursor: pointer;
+  text-align: left;
+}
+.setting-navigation-row:hover {
+  background: var(--bg-elevated);
+}
+.setting-navigation-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  flex-shrink: 0;
+}
+.setting-navigation-label {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.settings-workspace .settings-index-row-title {
+  font:
+    600 14px Inter,
+    sans-serif;
+}
+.settings-workspace .settings-index-row-desc {
+  font:
+    400 12px/1.5 Inter,
+    sans-serif;
+  color: var(--fg-secondary);
+}
+/* The settings rows' title keeps the legacy --mono-950 ink, and the --mono-*
+   scale has light values only: on the app's dark theme the title was #0a0a0a
+   on #080808, so /settings and /settings/teams showed only the (already
+   semantic) description. Use the theme's own ink on dark; light is untouched. */
+:root[data-theme="dark"] .settings-workspace .settings-index-row-title {
+  color: var(--fg);
+}
+.setting-navigation-value {
+  max-width: 35%;
+  color: var(--fg-secondary);
+  font-size: 12px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.settings-overview-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.settings-overview-identity img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.settings-overview-identity p {
+  margin: 3px 0;
+  color: var(--fg-secondary);
+}
+.settings-overview-group {
+  margin-top: 28px;
+}
+.settings-eyebrow {
+  display: block;
+  color: var(--fg-tertiary);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.setting-field {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0;
+  max-width: 480px;
+}
+.setting-field > label,
+.setting-field-label {
+  font-weight: 600;
+}
+.settings-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--fg);
+  font: inherit;
+  border-radius: 7px;
+}
+.setting-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.setting-status-row > div {
+  text-align: right;
+}
+/* A setting that is only a switch: the label is the row, the description
+   underneath it explains what turning it off changes. */
+.setting-toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.setting-toggle-row:last-of-type {
+  border-bottom: 0;
+}
+.setting-toggle-row input {
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--fg);
+}
+.setting-toggle-row > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.setting-toggle-row strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+.setting-toggle-row .settings-description {
+  margin: 0;
+}
+.settings-button,
+.settings-workspace .settings-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40px;
+  height: auto;
+  padding: 9px 15px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-card);
+  color: var(--fg);
+  font:
+    500 12px/1.4 Inter,
+    sans-serif;
+  cursor: pointer;
+  white-space: normal;
+}
+.settings-button:hover {
+  background: var(--bg-elevated);
+}
+.settings-button--primary {
+  background: var(--fg);
+  color: var(--bg-card);
+  border-color: var(--fg);
+}
+.settings-button--primary:hover {
+  opacity: 0.85;
+  background: var(--fg);
+}
+.settings-button--danger {
+  color: #c94c4c;
+}
+.settings-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.settings-link {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+.settings-loading,
+.settings-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px 0;
+  color: var(--fg-secondary);
+}
+.settings-error,
+.settings-save-error {
+  color: #c94c4c;
+}
+.settings-loading svg {
+  animation: settings-spin 1s linear infinite;
+}
+.settings-empty {
+  padding: 32px 0;
+  color: var(--fg-secondary);
+}
+.settings-empty strong {
+  color: var(--fg);
+}
+.settings-success {
+  color: #3b8973;
+  margin: 24px 0;
+}
+.settings-save-bar {
+  position: sticky;
+  bottom: 16px;
+  z-index: 5;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  margin: 32px 0 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 8px 32px #00000014;
+}
+.settings-save-summary {
+  min-width: 0;
+  font-size: 12px;
+}
+.settings-save-actions,
+.settings-dialog-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.settings-save-error {
+  margin-top: 8px;
+}
+.settings-dialog {
+  max-width: 440px;
+  width: calc(100% - 40px);
+  box-sizing: border-box;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--fg);
+  font:
+    14px/1.65 Inter,
+    sans-serif;
+}
+.settings-dialog::backdrop {
+  background: #0008;
+  backdrop-filter: blur(3px);
+}
+.settings-dialog h2 {
+  margin: 0;
+  font:
+    600 23px Outfit,
+    sans-serif;
+}
+.settings-dialog-actions {
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+.settings-connection-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.settings-connection-row > div {
+  flex: 1;
+  min-width: 0;
+}
+.settings-connection-row p {
+  margin: 4px 0 0;
+  color: var(--fg-secondary);
+  font-size: 12px;
+}
+.settings-service-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--bg-elevated);
+  border-radius: 10px;
+}
+.settings-connection-detail {
+  margin-top: 20px;
+}
+.settings-permission-scope {
+  padding-left: 20px;
+  color: var(--fg-secondary);
+}
+.settings-storage-total {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.settings-storage-total strong {
+  font:
+    500 34px Outfit,
+    sans-serif;
+}
+.settings-storage-total span {
+  color: var(--fg-secondary);
+  font-size: 13px;
+}
+.settings-meter {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--border);
+  margin: 16px 0;
+}
+.settings-meter-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--fg);
+}
+.settings-workspace .settings-row {
+  padding: 18px 0;
+}
+.settings-workspace .settings-row--block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+.settings-workspace .settings-key {
+  font:
+    500 13px Inter,
+    sans-serif;
+}
+.settings-workspace :is(button, input, a):focus-visible,
+.mcp-consent :is(button, input, a, summary):focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+}
+@keyframes settings-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 900px) {
+  .app-shell--settings .main-content__body {
+    padding: 0 24px;
+  }
+}
+@media (max-width: 700px) {
+  .settings-workspace {
+    display: block;
+    min-height: 0;
+  }
+  .app-shell--settings .main-content__body {
+    padding: 0 20px;
+  }
+  .settings-content {
+    padding-top: 24px;
+  }
+  .settings-page-heading h1 {
+    font-size: 28px;
+  }
+  .setting-navigation-row.settings-index-row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 16px;
+    gap: 5px 12px;
+    padding: 18px 0;
+  }
+  .setting-navigation-icon {
+    grid-row: 1 / 3;
+  }
+  .setting-navigation-value {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: none;
+    text-align: left;
+  }
+  .setting-navigation-row > svg {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+  .setting-navigation-row:not(:has(.setting-navigation-icon)) {
+    grid-template-columns: minmax(0, 1fr) auto 16px;
+  }
+  .setting-navigation-row:not(:has(.setting-navigation-icon))
+    .setting-navigation-value {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .settings-save-bar {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+  }
+  .settings-save-actions {
+    justify-content: flex-end;
+  }
+  .settings-save-actions button {
+    min-height: 44px;
+  }
+  .setting-status-row {
+    gap: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings-loading svg {
+    animation: none;
+  }
+}
+.settings-workspace .settings-index-list {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+.settings-overview-identity .settings-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg-elevated);
+  font:
+    500 20px Outfit,
+    sans-serif;
+}
+.settings-overview-identity > div {
+  display: grid;
+  gap: 4px;
+}
+.settings-overview-identity > div > span {
+  color: var(--fg-secondary);
+  font-size: 12px;
+}
+.settings-workspace .settings-overview-group {
+  font:
+    500 11px Inter,
+    sans-serif;
+  color: var(--fg-tertiary);
+  margin: 28px 0 4px;
+}
+.settings-signout {
+  margin-top: 28px;
+}
+.settings-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+}
+.settings-workspace .settings-overview-group + .setting-navigation-row {
+  margin-top: 0;
+}
+.settings-index-list > div:nth-child(5) {
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.settings-index-list > div:nth-child(5) {
+  border-top: 0;
+}
+.settings-plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.settings-plan > strong {
+  font:
+    500 28px Outfit,
+    sans-serif;
+}
+@media (max-width: 700px) {
+  .settings-page:has(.settings-save-bar) {
+    padding-bottom: 160px;
+  }
+  .settings-save-bar {
+    position: fixed;
+    left: 20px;
+    right: 20px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    margin: 0;
+    max-height: 45dvh;
+    overflow-y: auto;
+  }
+  .settings-page :is(input, button, summary) {
+    scroll-margin-bottom: 170px;
+  }
+}
+.settings-workspace .settings-group {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+  margin: 0 0 36px;
+}
+.settings-workspace .settings-group-label {
+  background: transparent;
+  border: 0;
+  padding: 0 0 16px;
+}
+.settings-workspace .settings-action-row {
+  padding: 18px 0;
+}
+.settings-workspace .settings-btn {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.settings-workspace .settings-action-title {
+  font-size: 13px;
+}
+.settings-workspace .settings-action-desc {
+  font-size: 12px;
+  line-height: 1.65;
+  margin-top: 4px;
+}
+.settings-workspace .settings-action-desc--pad {
+  padding: 20px 0;
+}
+
+.account-picture-editor {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding-block: 8px 28px;
+}
+.account-picture-preview {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  flex: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--bg-elevated);
+  font-size: 32px;
+}
+.account-picture-preview img,
+.settings-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.settings-avatar {
+  overflow: hidden;
+}
+.account-picture-controls {
+  min-width: 0;
+}
+.account-picture-controls p,
+.account-picture-controls small {
+  color: var(--fg-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.settings-inline-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 12px 0;
+}
+.settings-inline-actions .settings-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.account-email-editor {
+  padding-block: 20px;
+  border-top: 1px solid var(--border);
+}
+.account-verification {
+  max-width: 440px;
+  margin-block: 20px;
+}
+.account-verification .settings-link {
+  margin-left: 16px;
+}
+@media (max-width: 540px) {
+  .account-picture-editor {
+    gap: 16px;
+  }
+  .account-picture-preview {
+    width: 64px;
+    height: 64px;
+  }
+}
+.account-data-actions {
+  border-top: 1px solid var(--border);
+  margin-top: 32px;
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+}
+.account-data-actions > button,
+.account-restart {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.account-delete-link {
+  color: #b94040 !important;
+}
+.account-data-dialog {
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+}
+.account-data-dialog p,
+.account-data-dialog li {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.account-restart {
+  margin-left: 20px;
+}
+.account-data-dialog > h2 {
+  margin-bottom: 16px;
+}
+.account-data-dialog p {
+  margin-block: 12px;
+}
+
+.settings-access-description {
+  display: block;
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.settings-section-action {
+  margin-top: 20px;
+}
+.settings-inline-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+.settings-plan-features {
+  padding: 0;
+  list-style: none;
+  line-height: 2;
+}
+.settings-plan-features li::before {
+  content: "✓";
+  margin-right: 10px;
+}
+.settings-plan-price {
+  font-size: 24px;
+  font-weight: 600;
+}
+.settings-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 24px 0 4px;
+}
+.app-execution-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid var(--border-color, #d5d5d5);
+  border-radius: 4px;
+  padding: 2px 6px;
+  margin: 4px 0;
+  color: var(--text-secondary);
+}
+@media (max-width: 600px) {
+  .setting-status-row {
+    gap: 18px;
+  }
+  .setting-status-row > div {
+    flex-shrink: 0;
+    max-width: 45%;
+    text-align: right;
+  }
+}
+.settings-dialog-body p + p {
+  margin-top: 12px;
+}
+.settings-dialog-body ul:not(.settings-plan-features) {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 12px 0;
+}
+.settings-dialog-body li {
+  margin-top: 5px;
+}
+
+/* Transfer is graph-shaped work, so its UI uses compact rows for selection
+   and a receipt-like summary for preview/results. The hierarchy is visual;
+   there are no decorative category labels or explanatory banners. */
+.transfer-app-list {
+  border-top: 1px solid var(--border);
+}
+.transfer-app-row,
+.transfer-independent-data {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.transfer-app-row input,
+.transfer-independent-data input {
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  accent-color: var(--fg);
+  flex: none;
+}
+.transfer-app-row > span,
+.transfer-independent-data > span {
+  display: grid;
+  gap: 4px;
+}
+.transfer-app-row small,
+.transfer-independent-data small {
+  color: var(--fg-secondary);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.transfer-app-row:has(input:disabled) {
+  cursor: not-allowed;
+}
+.transfer-app-row:has(input:disabled) strong {
+  color: var(--fg-secondary);
+}
+.transfer-independent-data {
+  margin-bottom: 20px;
+}
+.transfer-action {
+  gap: 8px;
+  min-width: 104px;
+}
+.transfer-action svg,
+.transfer-progress svg {
+  flex: none;
+}
+.transfer-action:has(.lucide-loader-circle),
+.transfer-progress {
+  pointer-events: none;
+}
+.transfer-action .lucide-loader-circle,
+.transfer-progress .lucide-loader-circle {
+  animation: settings-spin 1s linear infinite;
+}
+.transfer-file-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 96px;
+  padding: 20px;
+  border: 1px dashed var(--fg-tertiary);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-elevated) 58%, transparent);
+  color: var(--fg);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+.transfer-file-picker:hover {
+  border-color: var(--fg);
+  background: var(--bg-elevated);
+  transform: translateY(-1px);
+}
+.transfer-file-picker input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.transfer-preview,
+.transfer-complete {
+  margin: 20px 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  box-shadow: 0 12px 36px #0000000a;
+}
+.transfer-preview-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    600 17px/1.3 Outfit,
+    sans-serif;
+}
+.transfer-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 20px 0 0;
+}
+.transfer-counts > div {
+  display: grid;
+  gap: 6px;
+  padding: 0 16px;
+  border-left: 1px solid var(--border);
+}
+.transfer-counts > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.transfer-counts dt {
+  color: var(--fg-secondary);
+  font-size: 11px;
+  line-height: 1.35;
+}
+.transfer-counts dd {
+  margin: 0;
+  font:
+    500 27px/1 Outfit,
+    sans-serif;
+}
+.transfer-attention {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.transfer-attention ul,
+.transfer-complete ul {
+  display: grid;
+  gap: 9px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.transfer-attention li,
+.transfer-complete li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--fg-secondary);
+  font-size: 12px;
+}
+.transfer-attention li svg {
+  color: #b7791f;
+}
+.transfer-complete .transfer-preview-heading,
+.transfer-complete li svg {
+  color: #3b8973;
+}
+.transfer-complete .transfer-action {
+  margin-top: 22px;
+}
+.transfer-progress,
+.transfer-error {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 16px 0;
+  font-size: 12px;
+}
+.transfer-progress {
+  color: var(--fg-secondary);
+}
+.transfer-error {
+  color: #c94c4c;
+}
+
+@media (max-width: 540px) {
+  .transfer-counts {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .transfer-counts > div,
+  .transfer-counts > div:first-child {
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    padding: 0 0 12px;
+    border-left: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .transfer-counts > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transfer-file-picker {
+    transition: none;
+  }
+  .transfer-file-picker:hover {
+    transform: none;
+  }
+  .transfer-action .lucide-loader-circle,
+  .transfer-progress .lucide-loader-circle {
+    animation: none;
+  }
+}
+
+/* The Resource description: JSONC the owner writes and reads, so it is shown
+   as monospaced plain text. Never rendered as markup — the content is
+   user-supplied and carries no meaning to this app beyond being text. */
+.settings-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  tab-size: 2;
+}
+pre.settings-code {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-card);
+  max-height: 420px;
+  overflow: auto;
+}
+.settings-hint {
+  color: var(--fg-secondary);
+  font-size: 13px;
+  margin: 4px 0 12px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

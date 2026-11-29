@@ -1,0 +1,139 @@
+@import "./settings/settings.css";
+.mcp-consent {
+  height: 100dvh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 40px 24px;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    14px/1.65 Inter,
+    sans-serif;
+}
+.mcp-consent-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.mcp-consent-card--editor {
+  max-width: 850px;
+}
+.mcp-consent-brand {
+  color: var(--fg);
+  font:
+    600 24px Outfit,
+    sans-serif;
+  text-decoration: none;
+}
+.mcp-consent h1 {
+  font:
+    600 30px/1.25 Outfit,
+    sans-serif;
+  letter-spacing: -0.5px;
+  margin: 28px 0 24px;
+  overflow-wrap: anywhere;
+}
+.mcp-consent h2 {
+  font:
+    600 18px Outfit,
+    sans-serif;
+}
+.consent-account {
+  padding: 16px 0;
+  border-block: 1px solid var(--border);
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+.consent-scopes {
+  margin: 28px 0;
+  padding: 0;
+  border: 0;
+}
+.consent-scopes legend {
+  font:
+    600 17px Outfit,
+    sans-serif;
+  margin-bottom: 12px;
+}
+.consent-scopes label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  cursor: pointer;
+}
+.consent-scopes input {
+  margin-top: 4px;
+  accent-color: var(--fg);
+  flex-shrink: 0;
+}
+.consent-app-summary {
+  margin: 28px 0;
+}
+.consent-app-list {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.consent-drafts,
+.consent-required {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 24px 0;
+  font-size: 12px;
+}
+.consent-drafts > div {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.mcp-consent-note {
+  font-size: 11px;
+  color: var(--fg-tertiary);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .mcp-consent {
+    padding: 20px 16px;
+  }
+  .mcp-consent-card {
+    padding: 8px 4px;
+    border: 0;
+  }
+  .mcp-consent h1 {
+    font-size: 26px;
+  }
+  .mcp-consent .mcp-permission-actions {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg-card);
+    padding: 16px 0 max(16px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+  }
+  .mcp-consent .mcp-permission-actions button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 700px) {
+  .mcp-consent-card:has(> .mcp-permission-actions) {
+    padding-bottom: 100px;
+  }
+  .mcp-consent .mcp-permission-actions {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 0;
+    z-index: 5;
+    margin: 0;
+  }
+  .mcp-consent :is(input, button, summary) {
+    scroll-margin-bottom: 110px;
+  }
+}

@@ -1,0 +1,24 @@
+node_modules
+node_modules/
+dist/
+dist-selfhost/
+dist-types/
+.static-build/
+.env
+.env.local
+*.local
+
+# Claude Code worktrees / scratch
+.claude/
+
+# Playwright staging E2E — session material + artifacts never enter the repo
+e2e/.auth/
+e2e/.report/
+test-results/
+
+# local working dirs (never commit)
+.worktrees/
+.tmp/
+
+# Composed hosted stylesheet (generated from the core + platform sources)
+src/platform/styles/generated/

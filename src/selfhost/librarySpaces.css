@@ -1,0 +1,35 @@
+/* The self-hosted Library's team Spaces: the same pane and grid as My Apps,
+   separated from the person's own apps by a heading. */
+.home-screen-section {
+  margin-top: 40px;
+}
+
+.home-screen-section-title {
+  margin: 0;
+}
+
+/* The heading and, for a manager, the one way into the team's settings. */
+.home-screen-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.home-screen-section-manage {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--fg-secondary);
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.home-screen-section-manage:hover {
+  color: var(--fg);
+}

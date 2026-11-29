@@ -1,0 +1,4187 @@
+/* ============================================================
+   Design tokens — LP mono palette
+   ============================================================ */
+:root {
+  --mono-50: #fafafa;
+  --mono-100: #f5f5f5;
+  --mono-200: #e5e5e5;
+  --mono-300: #d4d4d4;
+  --mono-400: #a3a3a3;
+  --mono-500: #737373;
+  --mono-600: #525252;
+  --mono-700: #404040;
+  --mono-800: #262626;
+  --mono-900: #171717;
+  --mono-950: #0a0a0a;
+
+  --success: #3fb950;
+  --success-text: #1a7f37; /* AA-contrast green for text on white */
+  --warning: #d29922;
+  --danger: #f85149;
+
+  --sidebar-width: 220px;
+  --font-sans:
+    "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+  /* Logo/wordmark font — "ato" everywhere uses Outfit (2026-08-04). */
+  --font-brand:
+    "Outfit Variable", "Inter Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-full: 9999px;
+  --transition: 150ms ease;
+}
+
+/* @platform-anchor p001 */
+
+@keyframes gh-request-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes gh-request-float {
+  50% {
+    transform: translateY(-7px) rotate(-3deg);
+  }
+}
+
+/* @platform-anchor p002 */
+
+/* ============================================================
+   Reset & base
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  background: #ffffff;
+  color: var(--mono-950);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  color: var(--mono-600);
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mono-950);
+  outline-offset: 2px;
+}
+
+input,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ============================================================
+   App shell layout
+   ============================================================ */
+.app-shell {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ============================================================
+   Main content
+   ============================================================ */
+.main-content {
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 32px 36px;
+  background: var(--canvas, var(--mono-50));
+  /* containing block for the persistent session layer */
+  position: relative;
+}
+.main-content--bleed {
+  padding: 0;
+}
+
+/* ============================================================
+   Connect screen
+   ============================================================ */
+
+/* ============================================================
+   Section layout
+   ============================================================ */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ============================================================
+   Buttons: refresh / back
+   ============================================================ */
+
+/* ============================================================
+   Card base
+   ============================================================ */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--mono-200);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  transition: border-color var(--transition);
+}
+.card:hover {
+  border-color: var(--mono-400);
+}
+
+/* ============================================================
+   Provider card
+   ============================================================ */
+
+/* ============================================================
+   Sessions list
+   ============================================================ */
+
+/* @platform-anchor p003 */
+
+/* ============================================================
+   Status dot
+   ============================================================ */
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--mono-300);
+}
+
+.status-dot--ready {
+  background: var(--success);
+}
+
+.status-dot--stopped {
+  background: var(--danger);
+}
+
+.status-dot--leading {
+  margin-right: 8px;
+}
+
+/* ============================================================
+   Session detail
+   ============================================================ */
+
+/* ============================================================
+   Logs viewer
+   ============================================================ */
+
+/* ============================================================
+   Install profiles
+   ============================================================ */
+
+/* ============================================================
+   Error banner
+   ============================================================ */
+.error-banner {
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-sm);
+  color: #b91c1c;
+  padding: 10px 14px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dismiss-btn {
+  color: #b91c1c;
+  font-size: 14px;
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition: opacity var(--transition);
+}
+.dismiss-btn:hover {
+  opacity: 1;
+}
+
+/* ============================================================
+   Empty state
+   ============================================================ */
+.empty-state {
+  color: var(--mono-400);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  padding: 32px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid var(--mono-200);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Nested inside a settings-group (sign-in prompts): no double card chrome. */
+.settings-group .empty-state {
+  border: none;
+  border-radius: 0;
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.section-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Inline text-link button (run titles in Activity). */
+.link-btn {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--mono-300);
+  text-underline-offset: 2px;
+  transition: text-decoration-color var(--transition);
+}
+.link-btn:hover {
+  text-decoration-color: var(--mono-950);
+}
+
+/* ============================================================
+   Buttons: shared base
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid var(--mono-200);
+  border-radius: var(--radius-full);
+  color: var(--mono-600);
+  padding: 8px 18px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  transition:
+    color var(--transition),
+    border-color var(--transition),
+    opacity var(--transition);
+}
+.btn:hover:not(:disabled) {
+  color: var(--mono-950);
+  border-color: var(--mono-950);
+}
+
+.btn--primary {
+  background: var(--mono-950);
+  border-color: var(--mono-950);
+  color: #ffffff;
+}
+.btn--primary:hover:not(:disabled) {
+  color: #ffffff;
+  opacity: 0.85;
+}
+
+/* Keep pill buttons hugging their content inside column-flex page wrappers. */
+.btn {
+  align-self: flex-start;
+}
+.empty-state .btn {
+  align-self: center;
+}
+
+/* ============================================================
+   Spacing helpers (replace one-off inline styles)
+   ============================================================ */
+
+.section-extra {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.section-extra-body {
+  width: 100%;
+}
+
+.settings-group > .settings-action-desc {
+  padding: 12px 20px 0;
+}
+.settings-group > .settings-action-desc:last-child {
+  padding-bottom: 14px;
+}
+
+/* A settings-group holding a lone action button (e.g. Back). */
+.settings-group > .settings-btn {
+  margin: 14px 20px;
+}
+
+.empty-state-action {
+  display: block;
+  margin: 0 auto 20px;
+}
+
+/* ============================================================
+   Connect-a-runner guide
+   ============================================================ */
+.guide-step {
+  padding: 14px 20px 4px;
+}
+.guide-step:last-child {
+  padding-bottom: 16px;
+}
+.guide-step:last-child .guide-checklist {
+  margin-bottom: 6px;
+}
+
+.guide-cmdline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  padding: 8px 12px;
+  background: var(--mono-950);
+  border-radius: var(--radius-sm);
+}
+
+.guide-cmd {
+  flex: 1;
+  overflow-x: auto;
+  white-space: nowrap;
+  color: var(--mono-200);
+}
+
+.guide-cmdline .settings-btn {
+  background: transparent;
+  border-color: var(--mono-700);
+  color: var(--mono-400);
+}
+.guide-cmdline .settings-btn:hover {
+  border-color: var(--mono-200);
+  color: #ffffff;
+}
+
+/* The one-time enrollment code is an input (selectable/copyable) that keeps
+   the command-line look; it is never persisted by the page. */
+.guide-cmd-input {
+  background: transparent;
+  border: 0;
+  font: inherit;
+  padding: 0;
+}
+
+.guide-checklist {
+  margin: 8px 0 10px;
+  padding-left: 20px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--mono-500);
+}
+
+/* ============================================================
+   Page wrappers: Get & Run / Add Capsule
+   ============================================================ */
+
+/* @platform-anchor p004 */
+
+.error-text {
+  font-size: 12px;
+  color: #b91c1c;
+  line-height: 1.6;
+}
+
+/* @platform-anchor p005 */
+
+/* ============================================================
+   Run status card
+   ============================================================ */
+
+/* Status accent dot rendered via ::before so markup stays untouched. */
+/* ato-api#267: "Save to My Apps" affordance on a ready preview run. */
+/* Stopped/cancelled are settled, not errors: neutral dot by design. */
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ============================================================
+   Connected Runner picker (Get & Run)
+   ============================================================ */
+
+/* ============================================================
+   Dashboard
+   ============================================================ */
+
+/* Nav tiles (AccountHome): a readable title instead of a numeric stat. */
+
+/* ============================================================
+   Settings
+   ============================================================ */
+.settings-group {
+  background: #ffffff;
+  border: 1px solid var(--mono-200);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.settings-group-label {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--mono-400);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--mono-100);
+  background: var(--mono-50);
+}
+
+.settings-val {
+  font-size: 12px;
+  color: var(--mono-700);
+  word-break: break-all;
+}
+
+.settings-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--mono-100);
+}
+.settings-action-row:last-child {
+  border-bottom: none;
+}
+
+.settings-action-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mono-950);
+  margin-bottom: 3px;
+}
+
+.settings-action-desc {
+  font-size: 11px;
+  color: var(--mono-500);
+  line-height: 1.5;
+}
+
+.settings-btn {
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 1px solid var(--mono-200);
+  border-radius: var(--radius-full);
+  color: var(--mono-500);
+  padding: 6px 16px;
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  transition:
+    color var(--transition),
+    border-color var(--transition);
+}
+.settings-btn:hover {
+  color: var(--mono-950);
+  border-color: var(--mono-950);
+}
+
+.settings-btn--danger {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+.settings-btn--danger:hover {
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+.settings-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Additive modifier (never replaces .settings-btn's base display) for the
+   rare settings-btn that pairs an icon with its label. */
+
+/* Bold account hero — the strong anchor at the top of Settings */
+.settings-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--mono-950);
+  color: #ffffff;
+  border: 1px solid var(--mono-900);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+}
+/* Accent glow — the signature flourish of the refreshed Settings */
+.settings-hero::after {
+  content: "";
+  position: absolute;
+  top: -55%;
+  right: -8%;
+  width: 240px;
+  height: 240px;
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle, rgba(63, 185, 80, 0.28), transparent 70%);
+  pointer-events: none;
+}
+.settings-hero--muted::after {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.1),
+    transparent 70%
+  );
+}
+
+.settings-hero-avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--mono-600), var(--mono-900));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+.settings-hero-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.settings-hero-avatar--ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.settings-hero-body {
+  position: relative;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.settings-hero-name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.settings-hero-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.settings-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 4px 10px;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-full);
+}
+.settings-hero-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--success);
+}
+.settings-hero-pill--muted .settings-hero-pill-dot {
+  background: var(--mono-400);
+}
+
+.settings-hero-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  background: #ffffff;
+  color: var(--mono-950);
+  border: 1px solid #ffffff;
+  border-radius: var(--radius-full);
+  padding: 9px 18px;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    border-color var(--transition);
+}
+.settings-hero-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* A group of sign-in options rendered as peers (GitHub / passkey)
+   in the Settings hero's signed-out state. */
+.settings-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+/* error-text is tuned for a light surface (#b91c1c on white) — the hero is
+   a dark card, so sign-in failures there need their own light-on-dark red. */
+.settings-hero-error {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #ffb4b4;
+}
+.settings-hero-btn:hover {
+  background: transparent;
+  color: #ffffff;
+}
+.settings-hero-btn--ghost {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.settings-hero-btn--ghost:hover {
+  background: #ffffff;
+  color: var(--mono-950);
+  border-color: #ffffff;
+}
+
+/* Full-width row (e.g. the cloud usage meter) inside a settings group */
+
+/* Small light-surface badge — e.g. "This device" in the Sessions list.
+   settings-hero-pill assumes a dark hero background, so this is a separate,
+   light-surface variant using the same --success token. */
+.settings-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--success);
+  background: rgba(63, 185, 80, 0.12);
+  border: 1px solid rgba(63, 185, 80, 0.25);
+  border-radius: var(--radius-full);
+  vertical-align: middle;
+}
+
+/* Neutral variant — a feature that isn't built yet, not a positive status
+   (the base .settings-tag is green/"This device"-style affirmative). */
+
+/* Page-level heading above a cluster of .settings-group cards (Profile /
+   Account / Security / Preferences / Billing / Danger zone) — one step up
+   from .settings-group-label, which is per-card. */
+
+/* SettingsSectionPage's single page-level heading, under the "← Settings"
+   back button — larger than the (now unused-in-that-context) list heading
+   above, since it stands alone rather than introducing a group below it. */
+
+/* ── Settings index (nav list) ─────────────────────────────────────────── */
+
+.settings-index-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--mono-200);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.settings-index-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 0;
+  border-bottom: 1px solid var(--mono-100);
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.settings-index-row:last-child {
+  border-bottom: none;
+}
+.settings-index-row:hover {
+  background: var(--mono-50);
+}
+.settings-index-row svg {
+  flex-shrink: 0;
+  color: var(--mono-400);
+}
+.settings-index-row-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mono-950);
+}
+.settings-index-row-desc {
+  font-size: 11px;
+  color: var(--mono-500);
+}
+
+/* A settings-action-desc used standalone (loading/empty states), not paired
+   with a settings-action-title above it — needs its own row padding. */
+.settings-action-desc--pad {
+  padding: 16px 20px;
+}
+
+.settings-confirm-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Run launcher — My Apps icon grid + manual source form
+   ============================================================ */
+
+/* iOS-style tile: bare icon + label, no card chrome around each app. */
+
+/* Touches always land on the tile button itself — the icon, label, and
+   state note never become the touch target (the <img> would otherwise
+   absorb long-press into the browser's image actions). */
+/* No hover on touch devices — keep the remove affordance visible. */
+
+/* ============================================================
+   Touch ergonomics
+   ============================================================ */
+@media (pointer: coarse) {
+  .btn {
+    min-height: 44px;
+  }
+
+  .settings-btn,
+  .consent-modal-approve,
+  .consent-modal-reject {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* ============================================================
+   Responsive: mobile shell
+   ============================================================ */
+@media (max-width: 640px) {
+  /* The shell stops being an internal-scroll viewport (height:100% +
+     overflow:hidden) and the DOCUMENT scrolls instead, so the header scrolls
+     away with the page and never eats vertical space while operating an app. */
+  .app-shell {
+    flex-direction: column;
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+  }
+
+  .main-content {
+    /* Document-level scrolling on mobile (see .app-shell above). */
+    overflow-y: visible;
+    padding: 20px 16px;
+    /* Home-bar / notch clearance in standalone PWA mode. */
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    padding-left: calc(16px + env(safe-area-inset-left));
+    padding-right: calc(16px + env(safe-area-inset-right));
+  }
+
+  /* Bleed routes (/a, Home, search, console) own their padding — this
+     mobile padding block above would otherwise override the base
+     .main-content--bleed rule (same specificity, later in the file). */
+  .main-content--bleed {
+    padding: 0;
+  }
+
+  /* @platform-anchor p006 */
+}
+
+/* @platform-anchor p007 */
+@keyframes app-info-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+/* @platform-anchor p008 */
+
+/* ── Dashboard overview widgets (AccountHome) ─────────────────────────────── */
+
+/* Resume-onboarding callout: a quiet card with a strong left edge. */
+
+/* Consent-pending alert: the one thing on the dashboard that is waiting on
+   the user — warm accent, never red (nothing failed). */
+
+/* ── Dashboard app grid (AccountHome My Apps) ─────────────────────────────── */
+
+/* State 1 — starred but not installed: monochrome, slightly dimmed. */
+
+/* State 3 — running now: live indicator pinned to the icon corner. */
+
+/* ── Capsule tile state (Dashboard) ───────────────────────────────────────── */
+
+/* Starting: animated gradient ring around the icon. Hue-rotation keeps the
+   colors moving without rotating the rounded-rect shape itself. */
+
+@keyframes dash-ring-hue {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* @platform-anchor p009 */
+
+/* Ready state's live-session badge dot — reuses the Dashboard app grid's
+   running-dot treatment (a small solid dot cut out of its background). */
+
+/* ── Capsule tile action menu (right-click / long-press) ─────────────────── */
+
+/* Tile action modal — centered dialog (bottom sheet on small screens).
+   A modal rather than a cursor popup so it has room to grow richer
+   per-capsule actions over time. */
+
+/* "Run on" group label inside the tile modal. */
+
+/* Small screens: bottom sheet. */
+
+/* ============================================================
+   Diagnostics panel (failed-run logs / report viewer)
+   ============================================================ */
+/* @platform-anchor p010 */
+
+/* ============================================================
+   Account sign-in screen — a centered card, not a settings panel.
+   ============================================================ */
+.auth-screen {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: #ffffff;
+  border: 1px solid var(--mono-200);
+  border-radius: 16px;
+  padding: 36px 30px;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.07);
+  text-align: center;
+}
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.auth-brand img {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+.auth-brand span {
+  font-family: var(--font-brand);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--mono-950);
+}
+.auth-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--mono-950);
+}
+/* GitHub / passkey rendered as equal-weight peer options — none is
+   visually subordinate to the other (ato-api#265 close condition #1: a
+   registered passkey is a first-class sign-in option, not a buried one). */
+.auth-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    opacity var(--transition),
+    border-color var(--transition);
+}
+.auth-social-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.auth-social-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.auth-error {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #b91c1c;
+}
+.auth-foot {
+  margin: 20px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--mono-500);
+}
+.auth-divider {
+  margin: 22px 0;
+  border: 0;
+  border-top: 1px solid var(--mono-100);
+}
+
+/* ---- Email OTP + Turnstile — Ato's own sign-in (login + activation) ---- */
+.auth-social-btn--email {
+  background: var(--mono-950);
+  color: #ffffff;
+}
+.auth-social-btn--email:hover:not(:disabled) {
+  opacity: 0.85;
+}
+.auth-otp {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+.auth-otp-framing {
+  margin: 0 0 2px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--mono-600);
+}
+/* Why the primary button is disabled. A disabled control with no reason is
+   the most common "the app is broken" reading of this screen. */
+.auth-otp-hint {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mono-600);
+}
+.auth-otp-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mono-700);
+}
+.auth-otp-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--mono-200);
+  border-radius: 10px;
+  background: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--mono-950);
+  transition: border-color var(--transition);
+}
+.auth-otp-input:focus {
+  outline: none;
+  border-color: var(--mono-950);
+}
+.auth-otp-input:disabled {
+  opacity: 0.6;
+}
+.auth-otp-input--code {
+  text-align: center;
+  letter-spacing: 0.4em;
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  font-weight: 600;
+  padding-left: 0.4em;
+}
+.auth-otp-suggestion {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--mono-600);
+}
+.auth-otp-suggestion strong {
+  color: var(--mono-950);
+}
+.auth-otp-turnstile {
+  min-height: 66px;
+  display: flex;
+  justify-content: center;
+}
+.auth-otp-turnstile--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  min-height: 0;
+}
+.auth-otp-notice {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--mono-50, #f7f7f8);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--mono-600);
+}
+.auth-otp-notice strong {
+  color: var(--mono-950);
+}
+.auth-otp-expiry {
+  margin: 0;
+  font-size: 12px;
+  color: var(--mono-500);
+  font-variant-numeric: tabular-nums;
+}
+.auth-otp-actions {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+.auth-otp-actions-label {
+  font-size: 12px;
+  color: var(--mono-500);
+}
+.auth-otp-back {
+  align-self: center;
+}
+.auth-link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--mono-600);
+  transition: color var(--transition);
+}
+.auth-link-btn:hover:not(:disabled) {
+  color: var(--mono-950);
+}
+.auth-link-btn:disabled {
+  color: var(--mono-400);
+  cursor: default;
+}
+
+/* A 390px phone leaves the card 290px of content, which is narrower than the
+   Turnstile widget's fixed 300px — the widget was clipped at the right edge
+   and overlapped the card border. Tighten the chrome on small screens so the
+   widget keeps its natural size inside the card. */
+@media (max-width: 480px) {
+  .auth-screen {
+    padding: 24px 12px;
+  }
+  .auth-card {
+    padding: 28px 16px;
+  }
+  .auth-otp-turnstile {
+    min-height: 66px;
+    max-width: 100%;
+  }
+  .auth-otp-turnstile > * {
+    max-width: 100%;
+  }
+}
+/* "or" rule between the primary email action and the peer passkey option. */
+.auth-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+  color: var(--mono-400);
+  font-size: 12px;
+}
+.auth-or::before,
+.auth-or::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--mono-100);
+}
+.auth-otp-unavailable {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--mono-50, #f7f7f8);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--mono-600);
+  text-align: left;
+}
+.auth-back {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--mono-500);
+  transition: color var(--transition);
+}
+.auth-back:hover {
+  color: var(--mono-950);
+}
+
+/* A distribution's operating organization: its logo, or a neutral mark when it
+   has a name but no logo. Sizes are the numeric ones the caller passes. */
+.org-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.org-brand__logo {
+  display: block;
+  flex: none;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.org-brand__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--mono-100);
+  color: var(--mono-600);
+}
+.org-brand__name {
+  overflow: hidden;
+  font: inherit;
+  letter-spacing: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* "Powered by Ato" under a branded card, set off by a thin rule. */
+.auth-card .auth-powered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--fg-secondary);
+  font-size: 11px;
+}
+
+/* ============================================================
+   Account home — search-first dashboard (Hero / Intent / Showcase)
+   Slate-tinted, airy surface. Uses the slate tokens from tailwind.css
+   (--fg/--fg-secondary/--border/--accent); falls back to the mono page bg.
+   ============================================================ */
+
+/* @platform-anchor p011 */
+
+/* ── Responsive ─────────────────────────────────────────────── */
+
+/* ============================================================
+   Home redesign — discovery hero / featured / rich app grid
+   (design tokens: --canvas/--ink/--muted/--line/--ato-coral in
+   tailwind.css). Search, discovery and launch on one page.
+   ============================================================ */
+
+/* @platform-anchor p012 */
+
+/* Card meta line grew a category + run-count segment — let it wrap on
+   narrow cards instead of clipping (other .home-meta-line consumers, e.g.
+   Featured/UpNext, keep the single-line nowrap default). */
+
+/* ── Browse grid ────────────────────────────────────────────── */
+
+/* ── Loading skeleton (Home/Search grid, initial + filter-change load) ── */
+@keyframes home-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* "You may also like" under a near-empty search result. */
+
+/* ── Responsive ─────────────────────────────────────────────── */
+
+/* ============================================================
+   Run page redesign (/a/<slug>) — watch-page layout: header w/
+   Run⇄Stop toggle, 16:9 player + Ato control bar, About/Safety
+   tabs, right recommended rail.
+   ============================================================ */
+
+/* @platform-anchor p013 */
+@keyframes run-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* @platform-anchor p014 */
+@keyframes run-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* @platform-anchor p015 */
+.run-comment-signin-link {
+  font-weight: 600;
+  color: var(--ato-coral);
+}
+.run-comment-signin-link:hover {
+  text-decoration: underline;
+}
+/* @platform-anchor p016 */
+
+/* Demo-stage monogram for items with no media and no icon. */
+
+/* ── Run header ⋯ overflow menu (Share / source) ────────────── */
+.run-overflow {
+  position: relative;
+}
+/* @platform-anchor p017 */
+/* Share: a dedicated icon trigger next to Upvote (≥36px target, focus ring). */
+.run-overflow-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 100;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 40px -12px rgba(var(--shadow-ink), 0.25);
+}
+.run-overflow-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: left;
+  transition: background var(--transition);
+}
+.run-overflow-item:hover {
+  background: var(--bg-elevated);
+}
+.run-overflow-item svg {
+  color: var(--fg-tertiary);
+}
+/* Report: bottom of the menu, muted until hover/selected (warning color on
+   hover only — never loud the moment the menu opens). */
+
+/* Account menu (avatar menu in the header): icon + label rows. Icon size and
+   left edge are locked via a fixed 19px flex slot so Rocket/Settings/LogOut
+   align; danger color only appears on hover/focus of Sign out. */
+.account-menu-item {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border-radius: 10px;
+  color: var(--fg);
+  text-align: left;
+}
+
+.account-menu-item > svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  color: var(--fg-secondary);
+}
+
+.account-menu-separator {
+  height: 1px;
+  margin: 6px 10px;
+  background: var(--border-subtle);
+}
+
+/* Identity block at the top of the account menu — who you are, before the
+   things you can do about it. */
+.account-menu-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px 4px;
+  min-width: 0;
+}
+.account-menu-identity-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mono-950);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-menu-identity-email {
+  font-size: 12px;
+  color: var(--mono-500);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-menu-item--danger:hover,
+.account-menu-item--danger:focus-visible {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+}
+
+.account-menu-item--danger:hover > svg,
+.account-menu-item--danger:focus-visible > svg {
+  color: var(--danger);
+}
+
+/* @platform-anchor p018 */
+
+/* ============================================================
+   Ato Dark Gallery (DESIGN.md) — gallery shell, header, grid,
+   cards, and the global command palette. All rules read the
+   semantic :root tokens (see tailwind.css). Since 2026-08-25 the
+   app is pinned to the light theme: the data-theme attribute and
+   the prefers-color-scheme dark scope were removed, so these
+   rules always render with the light token values.
+   ============================================================ */
+
+/* ── Gallery shell layout ───────────────────────────────────── */
+.app-shell--gallery {
+  --gallery-header-height: 80px;
+  --gallery-sidebar-width: 224px;
+  flex-direction: column;
+  background: var(--canvas);
+  color: var(--fg);
+}
+.app-shell--gallery .main-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+.app-shell--gallery .main-content__body {
+  flex: 1 0 auto;
+  width: 100%;
+  padding: 32px 36px;
+}
+
+/* @platform-anchor p019 */
+
+/* ── Gallery header ─────────────────────────────────────────── */
+.gallery-header {
+  --header-fg: #191720;
+  --header-muted: #665f70;
+
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--gallery-header-height);
+  padding: 0 32px;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+.gallery-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  margin: -6px -8px;
+  border-radius: 12px;
+  font-family: var(--font-brand);
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--header-fg);
+  transition: background 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gallery-header-brand:hover {
+  background: var(--bg-card);
+}
+.gallery-header-brand img {
+  width: 26px;
+  height: 26px;
+  border-radius: 0;
+  object-fit: contain;
+}
+/* Brand wordmark — the header's visual anchor. Keeps the deep ink against
+   the muted nav/search. (The old unconditional [data-theme="ato-dark"]
+   override that turned the logo white is gone with the dark scope.) */
+.ato-logo-wordmark {
+  color: var(--header-fg);
+}
+
+/* On the Personal Apps screens the nav is empty, and an empty flex child
+   pushes nothing — so the avatar collapsed against the wordmark instead of
+   sitting at the far edge. Found on a 390px viewport, where the two ended up
+   touching.
+
+   `flex: 1` alone is not enough: on phones the site already hides this nav
+   with `display: none`, and a display-none child cannot grow. The auto margin
+   on the actions is what actually holds the right edge, in both cases. */
+
+/* Search trigger — the header's flexible center (DESIGN.md §GalleryHeader). */
+
+.gallery-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.gallery-avatar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--fg-secondary);
+  font-size: 14px;
+  font-weight: 650;
+  transition: border-color 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gallery-avatar-btn:hover {
+  border-color: var(--border-strong);
+}
+.gallery-avatar-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery-signin-btn {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gallery-signin-btn:hover {
+  background: var(--bg-card);
+}
+
+/* @platform-anchor p020 */
+
+@keyframes gallery-hero-skeleton {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: -220% 0;
+  }
+}
+
+/* @platform-anchor p021 */
+@keyframes gallery-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+/* @platform-anchor p022 */
+@keyframes palette-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes palette-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+/* @platform-anchor p023 */
+
+/* ── Tablet / mobile (DESIGN.md §Layout) ────────────────────── */
+@media (max-width: 1279px) {
+  .gallery-header {
+    padding: 0 24px;
+  }
+  /* @platform-anchor p024 */
+}
+@media (max-width: 767px) {
+  .app-shell--gallery {
+    --gallery-header-height: 56px;
+  }
+  .gallery-header {
+    --gallery-header-height: 56px;
+    height: 56px;
+    gap: 10px;
+    padding: 0 16px;
+  }
+  .gallery-header-actions {
+    margin-left: auto;
+  }
+  /* @platform-anchor p025 */
+}
+
+/* ── Reduced motion (DESIGN.md §Motion) ─────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-segmented-btn,
+  .gallery-header-brand,
+  .palette-rail-btn {
+    transition: none;
+  }
+  /* @platform-anchor p026 */
+}
+
+/* @platform-anchor p027 */
+
+/* ============================================================
+   Gallery workspace surfaces (Activity / Settings / Runners / Run
+   / auth / cloud) — restyle legacy mono classes under
+   gallery shell + standalone wrappers so Home → Activity no longer
+   flashes the white sidebar era. Scoped to data-theme / gallery
+   shell so Desktop Runtime AppShell is untouched.
+   ============================================================ */
+
+.gallery-standalone {
+  min-height: 100%;
+  background: var(--canvas, var(--bg, #141414));
+  color: var(--fg, #f5f5f5);
+}
+
+/* Hide redundant brand on GitHub dossier when GalleryHeader is present. */
+
+/* Workspace page content under gallery shell */
+.app-shell--gallery
+  .main-content:not(.main-content--bleed)
+  > .main-content__body {
+  max-width: 880px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.app-shell--gallery .main-content--bleed > .main-content__body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+}
+
+@media (max-width: 760px) {
+  .app-shell--gallery
+    .main-content:not(.main-content--bleed)
+    > .main-content__body {
+    padding: 20px calc(16px + env(safe-area-inset-right))
+      calc(20px + env(safe-area-inset-bottom))
+      calc(16px + env(safe-area-inset-left));
+  }
+}
+
+.app-shell--gallery .settings-group,
+.gallery-standalone .settings-group {
+  background: var(--bg-card);
+  border-color: var(--border);
+  border-radius: 14px;
+}
+.app-shell--gallery .settings-group-label,
+.gallery-standalone .settings-group-label {
+  color: var(--fg-tertiary);
+  background: var(--bg-elevated);
+  border-bottom-color: var(--border);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 12px;
+  font-weight: 600;
+}
+.app-shell--gallery .settings-action-row,
+.gallery-standalone .settings-action-row {
+  border-bottom-color: var(--border-subtle, var(--border));
+}
+.app-shell--gallery .settings-val,
+.gallery-standalone .settings-val {
+  color: var(--fg-secondary);
+}
+.app-shell--gallery .settings-action-title,
+.gallery-standalone .settings-action-title {
+  color: var(--fg);
+}
+.app-shell--gallery .settings-action-desc,
+.gallery-standalone .settings-action-desc {
+  color: var(--fg-secondary);
+}
+
+.app-shell--gallery .empty-state,
+.gallery-standalone .empty-state {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--fg-secondary);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 14px;
+}
+
+.app-shell--gallery .btn,
+.gallery-standalone .btn {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+  color: var(--fg-secondary);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 8px 16px;
+}
+.app-shell--gallery .btn:hover:not(:disabled),
+.gallery-standalone .btn:hover:not(:disabled) {
+  color: var(--fg);
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+.app-shell--gallery .btn--primary,
+.gallery-standalone .btn--primary {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--fg-inverse);
+}
+.app-shell--gallery .btn--primary:hover:not(:disabled),
+.gallery-standalone .btn--primary:hover:not(:disabled) {
+  background: var(--fg-hover, #ffffff);
+  border-color: var(--fg-hover, #ffffff);
+  color: var(--fg-inverse);
+  opacity: 1;
+}
+/* @platform-anchor p028 */
+
+.app-shell--gallery .link-btn {
+  text-decoration-color: var(--border-strong);
+  color: var(--fg);
+}
+.app-shell--gallery .link-btn:hover {
+  text-decoration-color: var(--fg);
+}
+/* @platform-anchor p029 */
+.app-shell--gallery .error-text {
+  color: var(--danger, #ff6b6b);
+}
+
+/* Auth recovery: the sign-in card over the screen (or framed App) it resumes. */
+.auth-recovery-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, 0.45);
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+}
+.auth-recovery-dialog {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+/* Context for the session challenge lives inside the sign-in card, so it
+   cannot drift over the app header and is read in the same order as the form. */
+.auth-notice {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-secondary, #f3f4f7);
+  color: var(--fg-secondary, #475569);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+}
+.auth-notice p { margin: 0; }
+.auth-recovery-dialog .auth-screen {
+  flex: 1;
+  background: transparent;
+  min-height: 0;
+}
+.auth-recovery-dialog .auth-card {
+  background: var(--bg-card, #fff);
+  border-color: var(--border, var(--mono-200));
+}
+.auth-recovery-dialog .auth-brand span,
+.auth-recovery-dialog .auth-title {
+  color: var(--fg);
+}
+
+/* Auth / sign-in */
+.gallery-standalone .auth-screen {
+  background: var(--canvas, var(--bg));
+  min-height: 100vh;
+}
+.gallery-standalone .auth-card {
+  background: var(--bg-card);
+  border-color: var(--border);
+  box-shadow: none;
+  border-radius: 20px;
+}
+.gallery-standalone .auth-brand span,
+.gallery-standalone .auth-title {
+  color: var(--fg);
+}
+.gallery-standalone .auth-error {
+  color: var(--danger, #ff6b6b);
+}
+
+/* Cloud billing lives in gallery-standalone with section/settings classes */
+
+/* Showcase feed: ensure full-height under gallery header */
+.app-shell--gallery .main-content--bleed {
+  min-height: 0;
+}
+/* @platform-anchor p030 */
+@keyframes wizard-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* @platform-anchor p031 */
+.wizard-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.wizard-field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+}
+.wizard-field-hint,
+.wizard-field-count {
+  font-size: 12px;
+  color: var(--fg-tertiary);
+}
+/* @platform-anchor p032 */
+
+/* ── alerts / facts ─────────────────────────────────────────────────────── */
+
+.wizard-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--fg-secondary);
+}
+.wizard-alert--danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+/* @platform-anchor p033 */
+
+/* ── store preview ──────────────────────────────────────────────────────── */
+
+.wizard-preview {
+  position: sticky;
+  top: 88px;
+  display: grid;
+  gap: 12px;
+}
+/* @platform-anchor p034 */
+@keyframes build-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* @platform-anchor p035 */
+
+/* ── buttons ────────────────────────────────────────────────────────────── */
+
+.wizard-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  cursor: pointer;
+}
+.wizard-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.wizard-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.wizard-btn--primary {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--cta-fg);
+}
+/* @platform-anchor p036 */
+.wizard-btn--ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--fg-secondary);
+  text-decoration: none;
+}
+/* @platform-anchor p037 */
+
+.wizard-btn--danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+.wizard-btn--danger:hover {
+  filter: brightness(1.05);
+}
+
+/* @platform-anchor p038 */
+
+@media (max-width: 1100px) {
+  /* @platform-anchor p039 */
+  .wizard-preview {
+    position: static;
+  }
+}
+
+@media (max-width: 900px) {
+  /* @platform-anchor p040 */
+  .wizard-btn--primary {
+    flex: 1 1 auto;
+  }
+  /* @platform-anchor p041 */
+}
+
+/* ============================================================
+   Desktop landing page (#route=/desktop)
+   ------------------------------------------------------------
+   Ato Dark Gallery (DESIGN.md), NOT a landing-page-only theme. Every
+   value below comes from the shared semantic tokens, so the page follows
+   the app's light/dark behaviour and cannot drift from the product UI.
+
+   DESIGN.md contract honoured here: display 36/650/-0.035em, heading-lg
+   24/650, heading-md 18/650, body 15, body-sm 13, label-sm 12/600;
+   rounded card 32 / xl 28 / lg 20 / md 14 / sm 10 / full; 4px spacing
+   scale; button-primary = --fg fill with --fg-inverse text, full radius;
+   "dense but calm" — no decoration, colour, or lines beyond the system.
+   ============================================================ */
+
+/* @platform-anchor p042 */
+
+@keyframes capsule-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* @platform-anchor p043 */
+
+@keyframes public-participation-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* @platform-anchor p044 */
+
+/* ── Personal Apps v0 (Static Personal App) ───────────────────────────────
+   Reuses the existing wizard button + alert primitives; only the list, the
+   single-line progress surface and the detail facts are new. */
+
+/* ============================================================
+   Personal Apps — the home screen, Add App, Ready, and one App.
+
+   A launcher, not a dashboard. The rules below lean on the shared
+   semantic tokens (--canvas / --fg / --border / --accent) so these
+   screens cannot drift away from the rest of the product's palette
+   the way a bespoke page would.
+   ============================================================ */
+
+/* ── shared ─────────────────────────────────────────────────── */
+.home-screen,
+.add-app,
+.app-ready,
+.app-detail {
+  width: 100%;
+  margin: 0 auto;
+  color: var(--fg);
+}
+
+.home-screen {
+  max-width: 880px;
+  padding: 8px 24px 64px;
+}
+
+/* @platform-anchor p045 */
+
+@keyframes discover-skeleton-shimmer {
+  to {
+    background-position-x: -240%;
+  }
+}
+
+/* @platform-anchor p046 */
+
+/* ── Home split view: My Apps + Discover on one screen ─────────────
+   Two panes, one hairline divider, white canvas. No cards, no shadows:
+   My Apps stays the borderless launcher grid it already is, and Discover
+   becomes a borderless feed of rows separated by dividers only. */
+.home-split {
+  display: grid;
+  /* The divider drag owns `--home-my` (My Apps' share, in percent); the
+     Discover pane takes the rest. Stacked layouts below override this. */
+  grid-template-columns: minmax(0, calc(var(--home-my, 65) * 1%)) 1px minmax(
+      0,
+      1fr
+    );
+  align-items: start;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 24px 72px;
+  background: var(--canvas, var(--mono-50));
+}
+
+.home-split-pane {
+  min-width: 0;
+}
+
+.home-split-pane--my-apps {
+  padding-right: 28px;
+}
+
+/* @platform-anchor p047 */
+
+/* An expanded pane stands alone; the other pane (and its fetch) is gone. */
+.home-split[data-view="my-apps"],
+.home-split[data-view="discover"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.home-split[data-view="my-apps"] .home-split-pane--discover,
+.home-split[data-view="my-apps"] .home-split-divider,
+.home-split[data-view="discover"] .home-split-pane--my-apps,
+.home-split[data-view="discover"] .home-split-divider {
+  display: none;
+}
+
+.home-split[data-view="my-apps"] .home-split-pane--my-apps,
+.home-split[data-view="discover"] .home-split-pane--discover {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+/* @platform-anchor p048 */
+
+/* ── split scroll contract ──────────────────────────────────────
+   The screen never scrolls as a page here: it locks to the shell's visible
+   area, My Apps stands still, and only the Discover pane scrolls. Without
+   killing the shell's own scroller first, a wheel over the fixed My Apps
+   pane would move the page and drag both panes along with it.
+   Expanded single panes keep the normal page scroll — there is nothing to
+   pin them against. */
+.app-shell--gallery .main-content:has(.home-split[data-view="split"]) {
+  overflow: hidden;
+}
+
+.app-shell--gallery .main-content__body:has(.home-split[data-view="split"]) {
+  display: flex;
+  flex-direction: column;
+  /* border-box is global, so this is exactly the scrollport height. */
+  height: 100%;
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.home-split[data-view="split"] {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.home-split[data-view="split"] .home-split-pane--my-apps {
+  overflow: hidden;
+}
+
+/* @platform-anchor p049 */
+
+/* Phones (≤640px) scroll the DOCUMENT — the shell's own decision down
+   here — so there is no locked scrollport to pin the strip into. Instead
+   the strip itself sticks under the sticky gallery header while the feed
+   scrolls beneath it in the document. The divider hides (the strip's own
+   bottom border takes its place) and the document scrollbar — which here
+   IS the Discover scrollbar — hides with it. */
+@media (max-width: 640px) {
+  .app-shell--gallery .main-content:has(.home-split[data-view="split"]) {
+    /* Let the sticky strip follow the body's scrollport. `hidden` would
+       create an intermediate scroll container even when it never scrolls. */
+    overflow: visible;
+    overflow-x: clip;
+  }
+
+  .home-split[data-view="split"] {
+    /* A scroll container would trap the sticky strip inside its own box,
+       which moves with the page — sticking would silently do nothing. */
+    overflow: visible;
+    /* Keep the top spacing inside the pinned strip, so it does not move
+       by 20px before reaching the sticky threshold. */
+    padding-top: 0;
+  }
+
+  .home-split[data-view="split"] .home-split-pane--my-apps {
+    position: sticky;
+    top: var(--gallery-header-height, 56px);
+    padding-top: 20px;
+    z-index: 20;
+    background: var(--canvas, var(--mono-50));
+    /* The scroll contract down here is the DOCUMENT's, and `.app-grid` owns
+       the strip's horizontal clipping (it is the scroll container, and a
+       horizontal scroller clips on both axes at its padding box). The split
+       rule above clips this pane because the desktop layout gives it a fixed
+       height to stay inside; that reason does not exist here, where the pane
+       is content-height and sticky.
+
+       Leaving the clip in place made the sticky element a clip layer wrapping
+       another scroller, under an ancestor that is itself `overflow-x: clip` —
+       three nested clips around one scrolling row. WebKit recomputes those
+       clip rects while the row scrolls, and their edges are painted at whole
+       device pixels while the sticky box sits at a fractional offset, so a
+       hairline appears and disappears along the strip's rectangle. This is
+       not a Safari workaround: the declaration had no job at this width. */
+    overflow: visible;
+    /* A pinned surface has to cover the whole width of what scrolls under it.
+       Inset by the layout's gutter, this one left ~16px of bare page down each
+       side of the strip, and whatever passed behind — a feed card's photo —
+       showed through there. Moving, beside a stationary panel, that gutter
+       reads as a line flickering along the strip's edge.
+
+       The gutter is put back as padding, so nothing inside the strip moves:
+       the tiles still start at gutter + the grid's own 8px, exactly where they
+       did. Only the background now reaches the edges. */
+    margin-inline: calc(var(--home-split-gutter, 16px) * -1);
+    padding-inline: var(--home-split-gutter, 16px);
+    /* Explicit box model and no border/outline of its own, so the global
+       `* { box-sizing: border-box }` reset — or any future change to it —
+       cannot shift this pane's box or paint an edge around the strip. */
+    box-sizing: border-box;
+    border: 0;
+    outline: 0;
+  }
+
+  /* @platform-anchor p050 */
+
+  html:has(.home-split[data-view="split"]),
+  html:has(.home-split[data-view="split"]) body {
+    scrollbar-width: none;
+  }
+
+  html:has(.home-split[data-view="split"])::-webkit-scrollbar,
+  html:has(.home-split[data-view="split"]) body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-split[data-view="split"] .home-split-pane {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+/* My Apps keeps its own grid untouched — the pane only narrows it, which is
+   what turns the row count up without touching the tile. */
+.home-split-pane--my-apps .home-screen {
+  max-width: none;
+  padding: 0;
+}
+
+/* @platform-anchor p051 */
+
+/* Small help mark beside a pane title; 28px visual, 44px hit area. */
+.pane-help {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--ato-ink-tertiary, var(--fg-tertiary));
+  transition: color 140ms ease, background-color 140ms ease;
+}
+.pane-help::before { content: ""; position: absolute; inset: -8px; }
+.pane-help:hover { color: var(--ato-ink, var(--fg)); background: var(--surface-hover); }
+.pane-help:focus-visible { outline: none; box-shadow: var(--ato-focus-ring, 0 0 0 2px var(--focus-ring)); }
+
+.pane-title {
+  margin: 0;
+  color: var(--fg);
+  font-size: 16px;
+  font-weight: 680;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+/* @platform-anchor p052 */
+
+/* Tablet and below: stack the panes instead of squeezing them. The split
+   stays locked to the viewport — My Apps collapses to one pinned strip
+   (header, kept Expand button, and a single horizontally scrolling row with
+   every tile) while Discover below it owns the screen's only scrollbar. */
+@media (max-width: 1023px) {
+  .home-split {
+    display: flex;
+    flex-direction: column;
+    /* The base grid rule pins `align-items: start`; in a column flow that
+       un-stretches the panes and collapses their width to content size
+       (to zero for the contained Discover pane). */
+    align-items: stretch;
+    /* Named, because the pinned strip has to reach back out through it to
+       the scrollport edges. Two places deriving the same number from each
+       other beats two places both spelling `16px`. */
+    --home-split-gutter: 16px;
+    padding: 20px var(--home-split-gutter) 0;
+  }
+
+  .home-split-pane--my-apps {
+    flex: none;
+    padding-right: 0;
+  }
+
+  /* @platform-anchor p053 */
+
+  /* The launcher strip: one row, every tile reachable sideways. The DOM is
+     untouched — only the grid's flow changes — so tile behaviour, edit mode
+     and selectors all stay what they are on desktop. */
+  .home-split[data-view="split"] .home-split-pane--my-apps .app-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
+    /* Headroom for the long-press lift. A horizontal scroll container (which
+       `overflow-x: auto` makes this) clips on BOTH axes, at the padding box —
+       so the raised tile's scale/rise was cut off at the top and the gesture
+       only showed its menu, never the highlighted source. The padding is
+       inside the clip, so the lift now has somewhere to go. */
+    padding: 16px 8px 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .home-split[data-view="split"]
+    .home-split-pane--my-apps
+    .app-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-split[data-view="split"] .home-split-pane--my-apps .app-tile-sortable,
+  .home-split[data-view="split"] .home-split-pane--my-apps .app-tile-add {
+    flex: 0 0 auto;
+    width: 78px;
+  }
+
+  /* Add App is the strip's last item, which is also the one scrolled off
+     first. Pinning it to the scrollport's right edge keeps "add another"
+     visible no matter how far the row is scrolled; the opaque background
+     stops the tiles passing underneath from showing through. */
+  .home-split[data-view="split"] .home-split-pane--my-apps .app-tile-add {
+    position: sticky;
+    right: 0;
+    background: var(--canvas, var(--mono-50));
+  }
+
+  /* In the strip only the ICON is emphasized, the way the expanded panel reads.
+     The shared context-menu motion scales the WHOLE source tile; in the strip's
+     tight single row that scale reads as a rectangle behind the icon, so it is
+     cancelled here and the icon's own lift (`.ios-ctx[data-lifted] .app-icon`)
+     carries the HOLD. Once the menu opens, `.ios-ctx-preview` in the portal
+     carries it instead. `!important` because Motion writes the scale inline. */
+  .home-split[data-view="split"] .home-split-pane--my-apps .ios-ctx-source {
+    transform: none !important;
+  }
+
+  /* Nothing in the strip paints a box around the touch: not the browser's tap
+     highlight (on the tile or inside its icon), and not a focus ring on the
+     horizontally scrolling grid. The tile's own `:focus-visible` outline stays
+     for a fine pointer, but never for touch. */
+  .home-split[data-view="split"] .home-split-pane--my-apps .app-tile-main,
+  .home-split[data-view="split"] .home-split-pane--my-apps .app-tile-main *,
+  .home-split[data-view="split"] .home-split-pane--my-apps .app-tile-add,
+  .home-split[data-view="split"] .home-split-pane--my-apps .app-tile-add * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* A long-press can focus the horizontally scrolling grid, and iOS then draws
+     its default rounded focus ring around the whole strip. Suppressed on the
+     grid ITSELF only: it is a touch scroller, not a keyboard destination.
+     Everything else in the split keeps its focus ring — a blanket
+     `:has(.ios-ctx[data-open])` suppression used to take the keyboard's
+     visible focus away from the menu it had just opened. */
+  .home-split[data-view="split"] .home-split-pane--my-apps .app-grid:focus,
+  .home-split[data-view="split"]
+    .home-split-pane--my-apps
+    .app-grid:focus-visible {
+    outline: none !important;
+  }
+
+  /* The empty state is a full page on its own; pinned above the feed it
+     compacts to its button, title and way out. */
+  .home-split[data-view="split"] .home-split-pane--my-apps .home-screen-empty {
+    padding: 16px 12px 20px;
+  }
+
+  /* @platform-anchor p054 */
+
+  .home-split[data-view="split"]
+    .home-split-pane--my-apps
+    .home-screen-empty
+    h1 {
+    margin: 12px 0 6px;
+    font-size: 19px;
+  }
+
+  .home-split[data-view="split"]
+    .home-split-pane--my-apps
+    .home-screen-empty
+    p {
+    display: none;
+  }
+
+  /* @platform-anchor p055 */
+}
+
+/* @platform-anchor p056 */
+
+.home-screen-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 48px 0;
+  color: var(--fg-secondary);
+}
+
+/* A failed background revalidation, said without interrupting the launcher:
+   the tiles above it still work, so this is a footnote rather than an alert. */
+.home-screen-stale {
+  margin: 0 0 12px;
+  color: var(--fg-secondary);
+  font-size: 13px;
+}
+
+/* Empty My Apps has its own quiet entry point. Keep it below the tabs without
+   vertically centring it in the whole viewport: on tall screens that would
+   make the first action drift too far away from the navigation. */
+.home-screen-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Was clamp(112px,15vh,156px): an empty Library started more than a screen
+     down on a phone. The first action belongs near the navigation. */
+  padding: clamp(36px, 7vh, 76px) 24px 64px;
+  text-align: center;
+}
+
+.home-screen-empty-text {
+  max-width: 420px;
+  margin: 0;
+  color: var(--fg-secondary);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* @platform-anchor p057 */
+
+.home-screen-empty h1 {
+  margin: 32px 0 10px;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.home-screen-empty p {
+  max-width: 480px;
+  margin: 0;
+  color: var(--fg-secondary);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* @platform-anchor p058 */
+
+.personal-apps-spin {
+  animation: personal-apps-spin 1s linear infinite;
+}
+
+@keyframes personal-apps-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── the app icon ───────────────────────────────────────────── */
+.app-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  /* A hairline inside the gradient so a pale icon still reads as a tile on
+     the white canvas, without a border that would fight the squircle. No
+     outer shadow: My Apps is a flat launcher grid, and the split/scroll
+     panes it lives in clip overflow, which cropped any outer shadow into a
+     visible hard edge. */
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+  user-select: none;
+}
+
+/* ── the grid ───────────────────────────────────────────────────
+   An app is an icon with its name under it. There is no card around
+   it at ANY width.
+
+   A bordered tile says "this is a record ABOUT an app"; the icon says
+   "this IS the app", which is the sentence every phone has already
+   taught its owner. That reading does not become less true on a
+   desktop, and a launcher that drew frames on one screen and not the
+   other would be two products wearing one name.
+
+   `--app-icon-size` is the one number the rest of this section is
+   derived from — the icon's own size decides where the badge, the ⋯
+   and its menu sit, so a change here does not need four more.
+   ─────────────────────────────────────────────────────────────── */
+.app-grid {
+  --app-icon-size: 72px;
+  display: grid;
+  /* auto-fill, not auto-fit: with two apps the tiles keep their size and sit
+     at the start, instead of stretching halfway across a desktop window. */
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 28px 16px;
+  justify-items: stretch;
+}
+
+/* The tiles' own box only where the split view clips the launcher to two
+   rows; everywhere else it vanishes and the tiles are the grid's children,
+   exactly as if this wrapper were not here. */
+.app-grid-apps {
+  display: contents;
+}
+
+.app-tile {
+  position: relative;
+}
+
+.app-tile-main,
+.app-tile-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+/* The icon lifts, not a card behind it. There is no card to raise, and a
+   shadow under a squircle on an empty page reads as a mistake. */
+.app-tile-main:hover .app-icon,
+.app-tile-add:hover .app-tile-add-glyph {
+  transform: scale(1.05);
+}
+
+/* The press-in is for POINTING DEVICES only.
+ *
+ * Measured on the deployed build: on touch, `:active` was not applied while
+ * the finger was down — it was applied by the compatibility `mousedown` that
+ * lands ~7ms AFTER `touchend`, and removed by the `mouseup` right behind it.
+ * The tile therefore sprang 1 → 0.947 → 1.003 → 1 over ~320ms with the menu
+ * already open above it, which is the bounce this fixes. Gating on a fine
+ * pointer keeps the desktop press-in and removes the phantom one; the hold
+ * gets `.app-tile--holding` below instead, which does not move anything. */
+@media (hover: hover) and (pointer: fine) {
+  .app-tile-main:active,
+  .app-tile-add:active {
+    transform: scale(0.95);
+  }
+}
+
+/* No blue flash over the icon when the finger leaves. (The suppression on the
+   tile must stay: without it iOS paints its default tap highlight over the
+   whole tile, which the long-press then scales.) */
+.app-tile-main,
+.app-tile-add {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* STATE 2, on the tile still in the grid: the threshold lifts the icon before
+   any menu exists, so the gesture is acknowledged under the finger. Scoped out
+   once the preview stands in: the original is invisible by then, and leaving a
+   transform on it would only make the box it returns to harder to reason
+   about. */
+.ios-ctx[data-lifted="true"]:not([data-preview="true"]) .app-icon {
+  transform: translateY(-2px) scale(1.045);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-ctx[data-lifted="true"]:not([data-preview="true"]) .app-icon {
+    transform: none;
+    filter: brightness(0.93);
+  }
+}
+
+.app-icon,
+.app-tile-add-glyph {
+  transition: transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+/* Keyboard focus is drawn on the TILE. Pointer and touch must not draw it: iOS
+   long-press focuses the link, and the ring then reads as a box around the
+   whole tile instead of the icon-only emphasis the gesture promises. */
+@media (hover: hover) and (pointer: fine) {
+  .app-tile-main:focus-visible,
+  .app-tile-add:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 18px;
+  }
+}
+
+.app-tile-name {
+  font-size: 13px;
+  font-weight: 550;
+  text-align: center;
+  line-height: 1.3;
+  max-width: 100%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+
+/* @platform-anchor p059 */
+
+.app-tile-add {
+  color: var(--fg-secondary);
+}
+
+/* ── Edit Home Screen ─────────────────────────────────────────────────────
+ *
+ * Two transforms are live while arranging, and they are deliberately on
+ * different elements. `.app-tile-sortable` carries dnd-kit's translate (it
+ * follows the pointer); `.app-tile` carries the jiggle. Putting both on one
+ * node means the second declaration wins and the tile either stops following
+ * the finger or stops jiggling — so this separation is load-bearing, not
+ * tidiness.
+ */
+.app-tile-sortable {
+  /* Its own stacking context, so a tile being dragged rises above its
+     neighbours without needing a z-index on the tile itself. */
+  position: relative;
+}
+
+.app-grid[data-editing="true"] .app-tile-sortable {
+  cursor: grab;
+  /* The drag owns the gesture here; without this the grid scrolls instead of
+     picking a tile up on touch. Scoped to edit mode so ordinary scrolling is
+     untouched the rest of the time. */
+  touch-action: none;
+}
+
+.app-grid[data-editing="true"] .app-tile-sortable:active,
+.app-tile-sortable[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+/* Lifted while moving: slightly larger, with a shadow that says it is off the
+   surface rather than sliding along it. */
+.app-tile-sortable[data-dragging="true"] .app-tile {
+  transform: scale(1.06);
+  filter: drop-shadow(0 10px 18px rgb(24 42 32 / 0.22));
+  /* The jiggle stops for the tile actually in hand — it is already moving,
+     and animating it as well reads as a glitch. */
+  animation: none;
+}
+
+@keyframes app-tile-jiggle {
+  0% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+  100% {
+    transform: rotate(-1deg);
+  }
+}
+
+.app-tile[data-editing="true"] {
+  animation: app-tile-jiggle 0.32s ease-in-out infinite;
+  /* Each tile starts a beat apart, so the grid does not pulse in unison like
+     one object. */
+  animation-delay: calc(var(--app-tile-index, 0) * -40ms);
+  transform-origin: 50% 45%;
+}
+
+/* The remove badge, on the icon's top-left corner as iOS puts it.
+ *
+ * 28px is the tap target, larger than the glyph it draws, because a control
+ * that deletes an App must not need a precise finger. */
+.app-tile-remove-badge {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid var(--bg-primary, #fff);
+  border-radius: 999px;
+  background: #3a3a3c;
+  color: #fff;
+  cursor: pointer;
+  /* The badge sits on top of a drag handle: the pointer must reach the button
+     rather than being swallowed by the tile it is pinned to. */
+  touch-action: manipulation;
+}
+
+.app-tile-remove-badge:focus-visible {
+  outline: 2px solid var(--accent, #2f6f4f);
+  outline-offset: 2px;
+}
+
+/* The tile's own menu trigger (hosted ato.run only: the self-hosted Library
+ * turns it off with `menuButton`). It opens the SAME menu long-press does, so
+ * the only change is that those actions are visible without a gesture nobody
+ * knows. Hidden until hover or keyboard focus; on touch the long-press
+ * opens the same menu, so no button sits on top of every tile. Absolutely
+ * positioned, so a tile without it keeps exactly the same box. */
+.app-tile-menu {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border-strong, var(--mono-200));
+  border-radius: 999px;
+  background: var(--bg-primary, #fff);
+  color: var(--fg-secondary);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+  touch-action: manipulation;
+}
+
+.app-tile:hover .app-tile-menu,
+.app-tile:focus-within .app-tile-menu {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.app-tile-menu:focus-visible {
+  outline: 2px solid var(--accent, #2f6f4f);
+  outline-offset: 2px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.home-screen-editbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.home-screen-editbar-hint {
+  font-size: 13px;
+  color: var(--fg-secondary);
+}
+
+.home-screen-done {
+  padding: 7px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent, #2f6f4f);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.home-screen-done:focus-visible {
+  outline: 2px solid var(--accent, #2f6f4f);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No jiggle at all — not a slower one. The point of the preference is that
+     nothing oscillates; edit mode is still legible from the badges, the Done
+     bar and the cursor. */
+  .app-tile[data-editing="true"] {
+    animation: none;
+  }
+}
+
+.app-tile-main .app-icon,
+/* The picture's stack is sized here too, or the wrapper would keep the
+   component's `size` prop while the icons inside it followed the grid's
+   breakpoint. */
+.app-tile-main .app-icon-stack,
+.app-tile-add-glyph {
+  width: var(--app-icon-size) !important;
+  height: var(--app-icon-size) !important;
+  border-radius: calc(var(--app-icon-size) * 0.28) !important;
+  /* The component sizes its initials from the `size` prop it was given, so
+     resizing the box here has to resize the type with it — the same 0.34
+     ratio it uses, or two-letter initials overflow a smaller icon. */
+  font-size: calc(var(--app-icon-size) * 0.34) !important;
+}
+
+.app-tile-add-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* The one tile that keeps an outline: it is not an app, and a solid
+     square with a + would read as one. */
+  border: 1px dashed var(--border-strong);
+  background: transparent;
+  color: var(--fg-secondary);
+}
+
+/* The ⋯ affordance. Always present for touch and keyboard; it only fades up
+   on hover for pointers, so a wall of icons is not a wall of buttons. */
+
+/* Left-anchored and no wider than the narrowest column the grid can make
+   (132px), so the menu is always fully inside a column that is itself on
+   screen. Hung off the right of a 132px tile it would reach 24px past the
+   first column's left edge, which is where the page's own padding ends. */
+
+/* ── Add App ────────────────────────────────────────────────── */
+.add-app {
+  max-width: 640px;
+  padding: 8px 24px 64px;
+}
+
+/* Same treatment as `My Apps`: the heading labels the screen, and the drop
+   zone under it is what the screen is FOR. A 38px centred "Add App" made the
+   title the largest thing on a page whose whole point is the target below it. */
+.add-app-head {
+  text-align: left;
+  padding: 26px 0 18px;
+}
+
+.add-app-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+}
+
+/* @platform-anchor p060 */
+
+.add-app-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 44px 24px 36px;
+  border: 2px dashed var(--border-strong);
+  border-radius: 20px;
+  background: var(--surface-hover);
+  text-align: center;
+  transition:
+    border-color var(--transition),
+    background var(--transition);
+}
+
+/* @platform-anchor p061 */
+
+.add-app-drop-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--accent);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
+}
+
+.add-app-drop-title {
+  margin: 6px 0 0;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.add-app-drop-kinds {
+  margin: 0;
+  color: var(--fg-secondary);
+  font-size: 14px;
+}
+
+.add-app-drop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.add-app-portable-route {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 14px 0 0;
+  padding: 10px 14px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--fg-secondary);
+  font-size: 13px;
+}
+
+.add-app-portable-route legend {
+  padding: 0 5px;
+  color: var(--fg-primary);
+  font-weight: 600;
+}
+
+.add-app-portable-route label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.add-app-connect {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg-card);
+}
+
+.add-app-connect--open {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+/* @platform-anchor p062 */
+
+.add-app-connect-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* @platform-anchor p063 */
+
+.add-app-connect-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.add-app-connect-row {
+  display: flex;
+  gap: 8px;
+}
+
+.add-app-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  color: var(--fg);
+  font-size: 14px;
+}
+
+.add-app-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* @platform-anchor p064 */
+
+.add-app-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 96px 0;
+  color: var(--fg-secondary);
+}
+
+.add-app-progress-line {
+  margin: 0;
+  font-size: 16px;
+  color: var(--fg);
+}
+
+/* @platform-anchor p065 */
+
+/* ── one App ────────────────────────────────────────────────── */
+.app-detail {
+  max-width: 880px;
+  padding: 20px 24px 64px;
+}
+
+/* @platform-anchor p066 */
+
+.app-detail-open {
+  flex: none;
+}
+
+/* ── App Detail dashboard ──────────────────────────────────────────
+   One screen, four tabs (Overview / App / Data / Permissions) under a shared
+   header. White surfaces, hairline borders, small radii; hierarchy through
+   weight, spacing and borders — no shadows, no new iconography. Content caps
+   near 1160px; the Overview pair splits ~48/52 above 1024px. */
+.app-detail {
+  max-width: 1160px;
+}
+
+/* @platform-anchor p067 */
+
+.detail-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 2px 0 20px;
+  border-bottom: 1px solid var(--mono-200);
+  overflow-x: auto;
+}
+
+.detail-tab {
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--fg-secondary);
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.detail-tab:hover {
+  color: var(--fg);
+}
+
+.detail-tab--active {
+  color: var(--fg);
+  font-weight: 650;
+  border-bottom-color: var(--mono-950);
+}
+
+.detail-overview,
+.detail-app,
+.detail-data,
+.detail-permissions {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  padding-bottom: 64px;
+}
+
+/* @platform-anchor p068 */
+
+.detail-card {
+  min-width: 0;
+  /* Theme tokens: a fixed white card left the dark theme's light text
+     unreadable in the app details (2026-11-23). */
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 20px;
+}
+
+.detail-card h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* @platform-anchor p069 */
+
+.detail-card .data-list {
+  margin-top: 12px;
+}
+
+/* @platform-anchor p070 */
+
+.share-modal {
+  width: 100%;
+  max-width: 468px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--bg-card);
+  box-shadow: 0 24px 64px rgb(15 23 42 / 0.22);
+}
+
+/* @platform-anchor p071 */
+
+/* An uploaded picture fills its square. `cover` rather than `contain` because
+   an icon with letterboxing reads as a broken image, and a person who uploads
+   a photo means "use this", not "fit this". */
+.app-icon--image {
+  display: inline-block;
+  object-fit: cover;
+  background: var(--surface-hover);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+
+/* The picture and its placeholder occupy ONE square.
+   The drawn icon (initials or glyph) is painted first and stays behind the
+   picture, so a tile is recognisable from the first frame instead of being a
+   hole until the bytes arrive. The picture is opaque from the start: a cached
+   image paints immediately, and only a real cache miss lets the fallback show.
+   Both children are absolutely positioned so there is no second box to keep in
+   step. */
+.app-icon-stack {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.app-icon-stack > .app-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* @platform-anchor p072 */
+
+.app-panel-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 20px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.app-panel-facts dt {
+  color: var(--fg-secondary);
+}
+
+.app-panel-facts dd {
+  margin: 0;
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* @platform-anchor p073 */
+
+.app-panel-note {
+  margin: 16px 0 0;
+  color: var(--fg-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.app-runtime-controls {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.app-runtime-control-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-runtime-control-row .wizard-btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.app-runtime-control-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--fg-secondary);
+}
+
+.app-runtime-network {
+  display: grid;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.app-runtime-control-error {
+  margin: 0;
+  color: var(--danger);
+}
+
+.app-panel-note--lead {
+  margin-top: 0;
+}
+
+.app-panel-action {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* @platform-anchor p074 */
+
+.app-panel-confirm {
+  margin-top: 14px;
+}
+
+.app-panel-confirm-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+.app-panel-confirm-lead {
+  margin: 0 0 12px;
+}
+
+/* The consequence, said last and said plainly. Not red: the panel is already
+   a confirmation, and colouring the sentence as well as the button turns a
+   clear statement into an alarm. */
+.app-panel-confirm-warning {
+  margin: 12px 0 0;
+  color: var(--fg);
+}
+
+/* Each set on its own two lines.
+ *
+ * `.data-row-summary` carries `grid-column: 2 / -1` for `.data-row-head`,
+ * which IS a grid — but a `.data-row` inside this panel is not, so the label
+ * and the summary rendered as adjacent inline spans and ran together:
+ * "Started Sep 1, 20264 items (2 KB)". Reading the date as part of the count
+ * is exactly the wrong thing to get wrong on the screen that deletes. */
+.app-panel-confirm .data-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.app-panel-confirm .data-row-label {
+  font-weight: 600;
+  white-space: normal;
+}
+
+.app-panel-confirm .data-row-summary {
+  grid-column: auto;
+  color: var(--fg-secondary);
+}
+
+.app-panel-confirm p {
+  margin: 0 0 12px;
+  color: var(--fg-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.app-panel-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* Runner-local volume: facts, operation progress, restore picker. */
+.volume-data {
+  margin-bottom: 16px;
+}
+
+.volume-data-restore {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--fg-secondary);
+  font-size: 13px;
+}
+
+.volume-data-restore select {
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+/* Destructive, but not the loudest thing on the panel.
+ *
+ * A full-bleed saturated red slab is the most inviting target on the screen,
+ * which is the opposite of what the button that deletes everything should be.
+ * It stays unmistakably red and unmistakably the destructive one — as an
+ * outline, with the fill reserved for the moment it is actually pressed. */
+.app-panel-confirm-actions .wizard-btn--danger {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.app-panel-confirm-actions .wizard-btn--danger:hover:not(:disabled),
+.app-panel-confirm-actions .wizard-btn--danger:active:not(:disabled) {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+  filter: none;
+}
+
+@media (max-width: 640px) {
+  /* Full width and stacked: a thumb reaching the bottom of a phone should not
+     find these two side by side. `column-reverse` puts Cancel at the BOTTOM,
+     where the thumb actually lands, so momentum finds the safe one — the same
+     arrangement an iOS action sheet uses. */
+  .app-panel-confirm-actions {
+    flex-direction: column-reverse;
+  }
+
+  .app-panel-confirm-actions .wizard-btn {
+    width: 100%;
+  }
+}
+
+/* @platform-anchor p075 */
+
+/* ── iOS-style context menu primitive ─────────────────────────
+   The source rises above the backdrop, the screen recedes behind it, and the
+   menu grows from the corner nearest the source.
+   `components/ios-context-menu` owns the sequence; this owns the material.
+
+   Spring timing lives in the component (Motion), deliberately overriding
+   DESIGN.md §10's no-spring rule for this one interaction, on request. */
+
+/* STATE 2, before any menu exists. There is no backdrop yet, so the hold is
+   acknowledged where the tile stands: raised over its neighbours in the grid,
+   never over a fixed layer. Once the menu opens the portal's preview takes
+   the icon over — a raise in place cannot clear a fixed backdrop from inside
+   the sticky, horizontally scrolling strip, and raising the STRIP to make it
+   work is what drew a rounded frame around the launcher (ato-pwa#370). */
+.ios-ctx[data-lifted="true"]:not([data-preview="true"]) {
+  position: relative;
+  z-index: 210;
+}
+
+.ios-ctx[data-lifted="true"] .app-icon {
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+
+.ios-ctx-layer {
+  /* A wrapper for the two fixed surfaces, deliberately NOT positioned and
+     WITHOUT a z-index. Either would make it a stacking context, and the two
+     surfaces must sit on opposite sides of the sticky/horizontal-scroll My
+     Apps pane: the BACKDROP below the pane, the MENU above it. Nested in one
+     z-indexed layer they could only ever move together. */
+  pointer-events: none;
+}
+
+.ios-ctx-backdrop {
+  position: fixed;
+  inset: 0;
+  /* Below the icon preview (250) and the menu (300), above everything on the
+     page. Nothing on the page is raised through it any more: the pressed
+     icon is drawn in the portal ABOVE this, so no sticky or scrolling
+     ancestor has to be lifted out of its stacking context. */
+  z-index: 200;
+  pointer-events: auto;
+  /* Strong enough to read on a LIGHT canvas WITHOUT the blur. 0.14 was
+     invisible; 0.18-with-blur only looked right where the blur actually
+     composites, and `backdrop-filter` no-ops silently on GPU-blocked contexts
+     (headless Chromium reports support and then paints nothing). The dim has
+     to carry the effect on its own, with blur as depth on top. */
+  background: rgb(17 20 28 / 0.34);
+}
+
+@supports (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .ios-ctx-backdrop {
+    background: rgb(17 20 28 / 0.26);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+  }
+}
+
+/* STATE 2, once the menu is open: the icon alone, drawn in the portal over the
+   dim. Not a clone of the tile and not the tile itself — the original keeps
+   its box in the strip and is simply made invisible while this stands in for
+   it, so nothing re-lays out and nothing is duplicated.
+
+   `--app-icon-size` is written inline from the anchor's MEASURED box, and the
+   rules below are the same ones `.app-tile-main` applies to a real icon — so
+   the preview's size, radius and type scale are the tile's actual ones rather
+   than whatever `size` prop the component was constructed with. */
+.ios-ctx-preview {
+  position: fixed;
+  z-index: 250;
+  /* Display only. Every tap in this layer belongs to the backdrop below. */
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ios-ctx-preview .app-icon,
+.ios-ctx-preview .app-icon-stack {
+  width: var(--app-icon-size) !important;
+  height: var(--app-icon-size) !important;
+  border-radius: calc(var(--app-icon-size) * 0.28) !important;
+  font-size: calc(var(--app-icon-size) * 0.34) !important;
+}
+
+/* The lift is the preview's own transform, so nothing here may animate the
+   icon a second time on arrival. */
+.ios-ctx-preview .app-icon {
+  transition: none;
+  transform: none;
+}
+
+/* The menu material. Translucent and blurred like the platform's own, not the
+   flat card the rest of the app uses for panels. */
+.ios-ctx-menu {
+  position: fixed;
+  /* Above the backdrop (200) and above the icon preview (250). */
+  z-index: 300;
+  pointer-events: auto;
+  min-width: 232px;
+  max-width: min(280px, calc(100vw - 24px));
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  /* From the app's own token, never a hardcoded palette: this component must
+     not be able to drift from the theme the rest of the product is on.
+     Near-opaque, because where the blur does not composite a translucent
+     panel just lets the tiles behind it bleed through the labels. */
+  background: var(--bg-card);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.08),
+    0 12px 40px rgb(15 23 42 / 0.24);
+  display: flex;
+  flex-direction: column;
+}
+
+@supports (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .ios-ctx-menu {
+    /* Still mostly opaque even WITH blur declared: `backdrop-filter` can be
+       reported as supported and then composite nothing (GPU-blocked contexts,
+       headless), and much below this the tiles behind bleed straight through
+       the labels. The blur adds depth; it is not load-bearing for legibility.
+       `color-mix` keeps it the theme's card colour, just thinned. */
+    background: color-mix(in srgb, var(--bg-card) 94%, transparent);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+  }
+}
+
+/* A row, iOS proportions: label left, glyph right, hairline between. */
+.ios-ctx-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ios-ctx-item + .ios-ctx-item {
+  box-shadow: inset 0 0.5px 0 var(--border);
+}
+
+.ios-ctx-item:active {
+  background: var(--surface-hover);
+}
+
+.ios-ctx-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.ios-ctx-item-glyph {
+  flex-shrink: 0;
+  display: inline-flex;
+  color: var(--fg-secondary);
+}
+
+/* Destructive rows read as destructive before they are pressed. */
+.ios-ctx-item[data-destructive="true"],
+.ios-ctx-item[data-destructive="true"] .ios-ctx-item-glyph {
+  color: var(--danger);
+}
+
+/* No `prefers-color-scheme` block here on purpose.
+ *
+ * The app has been pinned to the light theme since 2026-08-25 — `data-theme`
+ * and the dark scope were removed on purpose (see the Ato Dark Gallery note
+ * above). An earlier version of this component carried its own dark palette
+ * behind `prefers-color-scheme: dark`, which was the only such rule left in
+ * the stylesheet: on a machine whose OS is in dark mode the menu went dark
+ * while the product around it stayed light. Everything above reads the
+ * semantic tokens instead, so the menu follows whatever theme the app is on
+ * and cannot drift from it again.
+ */
+
+/* DESIGN.md: reduced motion disables transforms. Motion drops the spring in
+   the component; this drops the blur, which is the other thing that reads as
+   movement. */
+@media (prefers-reduced-motion: reduce) {
+  .ios-ctx-backdrop,
+  .ios-ctx-menu {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .ios-ctx-backdrop {
+    background: rgb(17 20 28 / 0.28);
+  }
+
+  .ios-ctx-menu {
+    background: var(--bg-card);
+  }
+}
+
+/* ── what is in this app ────────────────────────────────────── */
+.app-tile-icon-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+/* The icon by itself, so the context menu has one box to measure and one box
+   to hide. `.app-tile-icon-wrap` could not be it: the remove badge and the
+   operator faces are positioned against that element, and hiding it would
+   take them with it. Layout-neutral inside the inline-flex wrap. */
+.app-tile-icon-anchor {
+  display: inline-flex;
+}
+
+/* The long-press handle is the whole tile link.
+ *
+ * `-webkit-touch-callout` has to be on the ANCHOR, not on the icon inside it.
+ * The property is inherited, so the first version — which set it on
+ * `.app-tile-icon-wrap` — did reach the icon, and iOS still took the gesture:
+ * WebKit builds a link's callout from the LINK ELEMENT's own computed style,
+ * and the anchor is the ancestor here, so a descendant declaration never
+ * reaches the element it consults. Cancelling `contextmenu` does not stand in
+ * for this; that event is the menu, while the link preview, the image drag
+ * and the selection magnifier are separate behaviours.
+ *
+ * `manipulation` keeps scrolling and pinch-zoom working (a scroll cancels the
+ * hold via pointercancel) while removing the double-tap-zoom delay that would
+ * otherwise race the 500ms timer. Deliberately NOT `touch-action: none`,
+ * which would stop the grid scrolling under the finger.
+ *
+ * All of it is scoped to the tile: page-wide link behaviour, text selection,
+ * scrolling and pinch-zoom are untouched. */
+.app-tile-main,
+.app-tile-main * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.app-tile-main {
+  touch-action: manipulation;
+}
+
+/* An icon is artwork inside a link. Without this a hold offers "Save Image"
+   and a drag peels the picture out of the tile — both of them the native
+   gesture winning the one the tile wants. */
+.app-tile-main img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* @platform-anchor p076 */
+
+/* Recent operation Actors, not connected/present participants. */
+.app-operators {
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  pointer-events: none;
+}
+
+.app-operator-face {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 0 2px var(--canvas);
+  background: var(--bg-card);
+  color: var(--fg);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.app-operator-face + .app-operator-face {
+  margin-right: -8px;
+}
+
+.app-operator-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.app-operator-mark {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.app-operator-face--more {
+  background: var(--fg-secondary);
+  color: var(--canvas);
+  font-size: 10px;
+}
+
+/* The Remove App confirmation, over the launcher.
+   Reuses the confirmation panel's own styling from the detail screen; this
+   only provides the surface it sits on, so the question reads identically in
+   both places. */
+.app-remove-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(17 20 28 / 0.34);
+}
+
+.app-remove-sheet {
+  width: 100%;
+  max-width: 420px;
+  max-height: 86vh;
+  overflow-y: auto;
+  /* The panel inside carries no padding of its own — on the detail screen it
+     inherits it from the section around it. Without this its text ran flush
+     into both screen edges. */
+  padding: 22px 20px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  box-shadow: 0 20px 60px rgb(15 23 42 / 0.28);
+}
+
+/* It is the whole panel here, not a section appended under something else. */
+.app-remove-sheet .app-panel-confirm {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .app-remove-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .app-remove-sheet {
+    max-width: none;
+    max-height: 92vh;
+    border-radius: 20px 20px 0 0;
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+  }
+}
+
+/* @platform-anchor p077 */
+
+.data-facts {
+  /* The lead sentence and the first fact were touching: `app-panel-facts` has
+     no top margin because in the App panel it follows a heading, and here it
+     follows a paragraph. */
+  margin-top: 14px;
+  margin-bottom: 14px;
+}
+
+.data-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  color: var(--fg-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.data-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Paged item lists: prev/next around a tabular range readout. */
+.data-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.data-page-status {
+  color: var(--fg-secondary);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.data-row + .data-row {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.data-row-head {
+  display: grid;
+  /* Two lines, not four columns. The summary is the part a person is actually
+     reading — "A saved record — score 28" — and squeezing it into a share of a
+     narrow panel truncated it to "A saved re…" at every width that mattered.
+     Label and size share the first line; the summary gets a line of its own. */
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 3px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.data-row-head:hover {
+  background: var(--surface-hover);
+}
+
+.data-row-label {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.data-row-summary {
+  grid-column: 2 / -1;
+  color: var(--fg-secondary);
+  overflow-wrap: anywhere;
+}
+
+.data-row-size {
+  color: var(--fg-tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.data-row-detail {
+  margin: 0;
+  padding: 0 12px 12px 37px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg-secondary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.data-siblings {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.data-siblings-title {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.data-sibling-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.data-sibling {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+.data-sibling-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.data-sibling-main:hover {
+  background: var(--surface-hover);
+}
+
+.data-sibling-when {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.data-sibling-host {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.data-sibling-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin-right: 6px;
+  border-radius: 8px;
+  color: var(--fg-secondary);
+}
+
+.data-sibling-open:hover {
+  background: var(--surface-hover);
+  color: var(--fg);
+}
+
+/* ── phones ─────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* @platform-anchor p078 */
+
+  .home-screen,
+  .add-app,
+  .app-detail {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .home-screen-empty {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  /* @platform-anchor p079 */
+
+  .home-screen-empty h1 {
+    font-size: 24px;
+  }
+
+  /* On a phone, four across — the density people already have muscle
+     memory for. Everything else about a tile is the same at every width;
+     only the icon shrinks. */
+  .app-grid {
+    --app-icon-size: 62px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px 10px;
+  }
+
+  .app-tile-name {
+    font-size: 12px;
+  }
+
+  /* @platform-anchor p080 */
+
+  .share-modal {
+    max-width: none;
+    max-height: 92vh;
+    padding: 22px 18px calc(22px + env(safe-area-inset-bottom));
+    /* A sheet, not a floating card: on a phone this is the whole screen, and
+       rounding its bottom corners would draw a gap that is not there. */
+    border-radius: 20px 20px 0 0;
+  }
+
+  /* @platform-anchor p081 */
+
+  .app-detail-open {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* @platform-anchor p082 */
+
+  .app-panel-facts {
+    grid-template-columns: 1fr auto;
+  }
+
+  .data-row-detail {
+    padding-left: 12px;
+  }
+
+  .add-app-connect {
+    flex-wrap: wrap;
+  }
+
+  .add-app-drop {
+    padding: 32px 16px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .personal-apps-spin {
+    animation: none;
+  }
+
+  /* @platform-anchor p083 */
+
+  .app-tile-main,
+  .app-tile-add {
+    transition: none;
+  }
+
+  .app-tile-main:hover,
+  .app-tile-add:hover {
+    transform: none;
+  }
+}
+
+/* Settings › Billing › Storage — a plain bar, because the number above it is
+   the fact and the bar is only the shape of it. */
+.settings-meter {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-sunken, #eceef1);
+  overflow: hidden;
+  margin: 2px 0 10px;
+}
+.settings-meter-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent, #e2564a);
+  transition: width 200ms ease;
+}
+
+/* @platform-anchor p084 */
+
+/* Icon crop dialog — square selection over the picked picture. The dialog
+   itself is lazy-loaded with the component; these rules are global because
+   all component styles live in this sheet. */
+.icon-crop-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(15 17 21 / 0.55);
+}
+.icon-crop-dialog {
+  width: min(480px, 100%);
+  max-height: min(90vh, 720px);
+  overflow: auto;
+  border-radius: 14px;
+  background: var(--surface, #fff);
+  padding: 18px;
+  box-shadow: 0 18px 60px rgb(0 0 0 / 0.3);
+  outline: none;
+}
+.icon-crop-frame {
+  position: relative;
+  margin: 12px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-sunken, #eceef1);
+  touch-action: none;
+}
+.icon-crop-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.icon-crop-selection {
+  position: absolute;
+  border: 2px solid var(--accent, #e2564a);
+  box-shadow: 0 0 0 9999px rgb(15 17 21 / 0.45);
+  cursor: move;
+  touch-action: none;
+}
+.icon-crop-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* @platform-anchor p085 */
+
+@keyframes widget-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* @platform-anchor p086 */
+
+.language-select > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+.language-select select {
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--canvas);
+  color: var(--fg);
+  font: inherit;
+}
+.language-select--compact > label { padding: 0; }
+.language-select--compact > label > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.language-select--compact select { max-width: 124px; font-size: 13px; }
+.auth-card > .language-select { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+
+/* @platform-anchor p087 */
+
+/* Loading placeholder for deferred views: centred in the space the view takes. */
+.loading-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: min(60vh, 480px);
+  color: var(--ato-ink-tertiary, var(--fg-tertiary));
+}
+.loading-view-spinner { animation: personal-apps-spin 1s linear infinite; }
+.loading-view-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) { .loading-view-spinner { animation: none; } }
+
+/* A chunk from an earlier deploy failed to load (src/app/staleBuild.ts). */
+.pwa-stale-notice { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 8px; width: min(440px, calc(100vw - 32px)); padding: 12px 8px 12px 16px; border: 1px solid var(--ato-line-card); border-radius: 14px; background: var(--ato-surface); color: var(--ato-ink); box-shadow: 0 10px 30px rgba(27, 36, 64, .12); }
+.pwa-stale-notice-copy { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.pwa-stale-notice-copy strong { font-size: 14px; font-weight: 650; }
+.pwa-stale-notice-copy span { color: var(--ato-ink-secondary); font-size: 12px; }
+.pwa-stale-notice-action { flex: none; min-width: 36px; height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ato-ink); font-size: 14px; font-weight: 600; }
+.pwa-stale-notice-action:hover { background: var(--ato-surface-subtle); }
+.deferred-view-error { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 24px 16px; color: var(--ato-ink-secondary); font-size: 14px; }
+
+/* @platform-anchor p088 */
+
+/* Header controls meet the 44px touch target on every width. */
+.gallery-avatar-btn { width: 44px; height: 44px; }
+.gallery-header-brand { min-width: 44px; min-height: 44px; }
+
+
+/* Library Workspace tabs (W5). The tabs switch which references the same
+   My Apps grid shows; they are not a second app list. */
+.library-tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--mono-200, #e4e4e4);
+  margin: 0 0 16px;
+}
+/* No heading above the pane: the row keeps only the controls that still
+   exist, so the line that separated a title from the grid goes with it. */
+.library-tabs-row--untitled {
+  border-bottom: 0;
+  margin-bottom: 0;
+  justify-content: flex-end;
+}
+.library-tabs-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+/* @platform-anchor p089 */
+
+
+.app-tile-external {
+  font-size: 11px;
+  color: var(--muted-foreground, #666);
+}
+
+/* @platform-anchor p090 */
+
+/* Library controls stay above the launcher as its contents grow. */
+.library-action-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 20px; }
+.library-action-row > a { display: inline-flex; align-items: center; gap: 4px; color: var(--fg-secondary); font-size: 14px; }
+.library-add-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elevated); color: var(--fg); font: inherit; font-size: 14px; cursor: pointer; }
+.library-add-action:hover { background: var(--surface-hover); }
+.library-add-action:focus-visible, .library-action-row > a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* @platform-anchor p091 */
+.library-workspace-tab small, .app-tile-disambiguator { color: var(--fg-secondary); font-size: 12px; font-weight: 400; }
+/* @platform-anchor p092 */
+.app-tile-name { font-size: 14px; line-height: 20px; min-height: 40px; }
+.app-tile-disambiguator { display: block; text-align: center; line-height: 18px; }
+@media (max-width: 640px) {
+  .app-tile-name { font-size: 14px; }
+  /* @platform-anchor p093 */
+}
+.library-action-info { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; min-width: 0; }
+.library-action-info > a { display: inline-flex; align-items: center; gap: 4px; color: var(--fg-secondary); font-size: 14px; }
+.library-order { color: var(--fg-secondary); font-size: 13px; }
+.library-action-info > a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .app-grid { --app-icon-size: 72px; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 24px 8px; }
+}
+
+/* Signed-out authentication: consistent controls and readable text in both themes. */
+.auth-card .auth-social-btn { min-height: 44px; border-radius: 10px; }
+.auth-card .auth-social-btn--email { background: var(--brand-accent, #ff635e); color: var(--brand-accent-fg, #1b0d0b); }
+.auth-card .auth-social-btn--email:disabled { background: var(--bg-elevated); color: var(--fg-secondary); border-color: var(--border); opacity: 1; }
+.auth-card .auth-mode-switch { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 0 16px; margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--fg); font-size: 14px; }
+.auth-card .auth-back { min-height: 44px; min-width: 44px; color: var(--fg-secondary); }
+/* The secondary way into the other enabled sign-in methods. */
+.auth-more-methods { display: inline-flex; align-items: center; justify-content: center; align-self: center; min-height: 38px; margin: 2px auto 0; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--fg-secondary); font-family: var(--font-sans); font-size: 13px; font-weight: 600; cursor: pointer; }
+.auth-more-methods:hover { background: var(--bg-elevated); color: var(--fg); }
+.auth-card .auth-more-methods { min-height: 44px; }
+.auth-card .auth-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+.auth-card .auth-divider, .auth-card .auth-or::before, .auth-card .auth-or::after { border-color: var(--border); }
+.auth-card .language-select select { min-height: 44px; padding: 0 32px 0 12px; border: 1px solid var(--border); border-radius: 10px; background-color: var(--bg-elevated); color: var(--fg); font: 14px var(--font-sans); }
+html[data-theme="dark"] .auth-card :is(.auth-otp-framing, .auth-otp-label, .auth-otp-hint, .auth-foot, .auth-or, .auth-back) { color: #c2c2c2; }
+html[data-theme="dark"] .auth-card .auth-foot a { color: #f0f0f0; }
+.auth-card :is(button, a, select, input):focus-visible { outline: 2px solid #ff635e; outline-offset: 2px; }
+/* @platform-anchor p094 */

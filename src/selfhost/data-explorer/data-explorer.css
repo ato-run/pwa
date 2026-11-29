@@ -1,0 +1,1367 @@
+/* The Data Explorer inside the workspace's Data tab: a folder browser.
+ *
+ * Mobile first: the base rules are the phone, where the component draws one
+ * column — the roots, then one level at a time. The 901px block adds the wide
+ * layout: the folder tree on the left and the current location beside it, with
+ * a Resource's properties as a right-hand panel while one is open.
+ *
+ * The pane has no padding of its own — the panes own their scroll areas — so
+ * the workspace's flex column is overridden here rather than in workspace.css.
+ *
+ * Nothing here may widen the page at 390px: names ellipsize, flex children get
+ * min-width: 0, and buttons never wrap.
+ */
+
+.workspace-content--fills > .workspace-data-pane {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+}
+
+.data-explorer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.data-explorer-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Phone: one column ────────────────────────────────────────────────── */
+
+.data-explorer-phone {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.data-explorer-phone-title {
+  flex: none;
+  margin: 0;
+  padding: 12px 16px 4px;
+  overflow: hidden;
+  color: var(--fg);
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.data-explorer-phone-level {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.data-explorer-phone-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 8px 0;
+}
+
+.data-explorer-phone-header .data-explorer-phone-title {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+.data-explorer-phone-back,
+.data-explorer-phone-new {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg-secondary);
+  cursor: pointer;
+}
+
+.data-explorer-phone-back:hover,
+.data-explorer-phone-new:hover {
+  background: var(--bg-elevated);
+  color: var(--fg);
+}
+
+.data-explorer-phone-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 12px 6px;
+  overflow: hidden;
+}
+
+.data-explorer-phone-search {
+  flex: none;
+  min-width: 0;
+  padding: 4px 16px 10px;
+}
+
+.data-explorer-phone-rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A held row opens its own menu: no text selection or iOS callout under it. */
+.data-explorer-phone-rows .data-explorer-row {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.data-explorer-root-rows {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.data-explorer-root-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.data-explorer-root-row:hover {
+  background: var(--bg-elevated);
+}
+
+.data-explorer-root-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* One row on a phone: a name and its kind/date, with the chevron at the end. */
+button.data-explorer-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.data-explorer-row:hover {
+  background: var(--bg-elevated);
+}
+
+.data-explorer-row-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* ── The search field ─────────────────────────────────────────────────── */
+
+.data-explorer-search {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+}
+
+/* ── The list of a location (desktop table, phone rows above) ─────────── */
+
+.data-explorer-results {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.data-explorer-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.data-explorer-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.data-explorer-table th {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--fg-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.data-explorer-table th:first-child {
+  padding-left: 16px;
+}
+
+.data-explorer-table th:nth-child(2) {
+  width: 100px;
+}
+
+.data-explorer-table th:nth-child(3) {
+  width: 120px;
+}
+
+.data-explorer-table th:nth-child(4) {
+  width: 64px;
+}
+
+.data-explorer-sort {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.data-explorer-sort:hover {
+  color: var(--fg);
+}
+
+tr.data-explorer-row {
+  cursor: pointer;
+}
+
+tr.data-explorer-row:hover {
+  background: var(--bg-elevated);
+}
+
+tr.data-explorer-row:focus-visible {
+  outline: 2px solid var(--accent, var(--fg));
+  outline-offset: -2px;
+}
+
+.data-explorer-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 13px;
+}
+
+.data-explorer-cell-name {
+  padding-left: 16px !important;
+  overflow: hidden;
+}
+
+.data-explorer-row-name {
+  display: block;
+  overflow: hidden;
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.data-explorer-cell-kind,
+.data-explorer-cell-updated {
+  overflow: hidden;
+}
+
+.data-explorer-row-kind,
+.data-explorer-row-updated {
+  display: block;
+  overflow: hidden;
+  color: var(--fg-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.data-explorer-cell-end {
+  position: relative;
+  padding-right: 8px !important;
+  text-align: right;
+}
+
+.data-explorer-row-chevron {
+  display: inline-flex;
+  align-items: center;
+  color: var(--fg-tertiary);
+}
+
+/* The row's ⋯ appears on hover or when focus is inside the row. */
+.data-explorer-row-more {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--fg-secondary);
+  opacity: 0;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+tr.data-explorer-row:hover .data-explorer-row-more,
+tr.data-explorer-row:focus-within .data-explorer-row-more,
+.data-explorer-row-more:focus-visible {
+  opacity: 1;
+}
+
+.data-explorer-row-more:hover {
+  color: var(--fg);
+}
+
+.data-explorer-more {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+/* ── Search results ───────────────────────────────────────────────────── */
+
+.data-explorer-search-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.data-explorer-search-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.data-explorer-search-row:hover {
+  background: var(--bg-elevated);
+}
+
+.data-explorer-search-name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.data-explorer-search-kind {
+  flex: none;
+  color: var(--fg-secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.data-explorer-search-place {
+  overflow: hidden;
+  color: var(--fg-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ── States and skeletons ─────────────────────────────────────────────── */
+
+.data-explorer-state {
+  padding: 20px 16px;
+  color: var(--fg-secondary);
+  font-size: 13px;
+}
+
+.data-explorer-state p {
+  margin: 0 0 10px;
+}
+
+.data-explorer-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.data-explorer-skeleton-row,
+.data-explorer-skeleton-line {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 0%,
+    var(--bg-card) 50%,
+    var(--bg-elevated) 100%
+  );
+  background-size: 200% 100%;
+  animation: data-explorer-shimmer 1.2s ease-in-out infinite;
+}
+
+.data-explorer-skeleton-row {
+  height: 44px;
+}
+
+.data-explorer-skeleton-line {
+  width: 60%;
+  height: 14px;
+}
+
+@keyframes data-explorer-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .data-explorer-skeleton-row,
+  .data-explorer-skeleton-line {
+    animation: none;
+  }
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+
+.data-explorer-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.data-explorer-action:hover:not(:disabled) {
+  background: var(--bg-elevated);
+}
+
+.data-explorer-action:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.data-explorer-action--primary {
+  border-color: var(--accent, var(--fg));
+  background: var(--accent, var(--fg));
+  color: var(--cta-fg, var(--bg));
+}
+
+.data-explorer-action--danger {
+  color: var(--danger, #b91c1c);
+}
+
+.data-explorer-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--fg-secondary);
+  cursor: pointer;
+}
+
+.data-explorer-icon-button:hover {
+  background: var(--bg-elevated);
+  color: var(--fg);
+}
+
+.data-explorer-link {
+  flex: none;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg-secondary);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.data-explorer-link:hover:not(:disabled) {
+  color: var(--fg);
+}
+
+.data-explorer-link:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ── Feedback ─────────────────────────────────────────────────────────── */
+
+.data-explorer-notice,
+.data-explorer-error {
+  margin: 0 16px 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.data-explorer-notice {
+  background: var(--bg-elevated);
+  color: var(--fg-secondary);
+}
+
+.data-explorer-error {
+  background: rgb(185 28 28 / 10%);
+  color: var(--danger, #b91c1c);
+}
+
+/* ── The row menu (popover and phone bottom sheet) ────────────────────── */
+
+.data-explorer-menu {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  min-width: 176px;
+  max-width: 260px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  box-shadow: 0 10px 30px rgb(15 23 42 / 12%);
+}
+
+.data-explorer-menu-item {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.data-explorer-menu-item:hover:not(:disabled) {
+  background: var(--bg-elevated);
+}
+
+.data-explorer-menu-item--danger {
+  color: var(--danger, #b91c1c);
+}
+
+.data-explorer-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: rgb(15 23 42 / 35%);
+}
+
+.data-explorer-sheet {
+  display: flex;
+  flex-direction: column;
+  max-height: 70vh;
+  padding: 8px 8px 20px;
+  overflow-y: auto;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  background: var(--bg-card);
+  box-shadow: 0 -10px 30px rgb(15 23 42 / 18%);
+}
+
+/* ── Dialogs ──────────────────────────────────────────────────────────── */
+
+.data-explorer-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(15 23 42 / 35%);
+}
+
+.data-explorer-modal {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(440px, 100%);
+  max-height: calc(100vh - 32px);
+  padding: 16px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  box-shadow: 0 10px 30px rgb(15 23 42 / 18%);
+}
+
+.data-explorer-modal h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.data-explorer-modal p {
+  margin: 0;
+  color: var(--fg-secondary);
+  font-size: 13px;
+}
+
+.data-explorer-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.data-explorer-dialog-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--fg-secondary);
+  font-size: 13px;
+  list-style: disc;
+}
+
+.data-explorer-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+}
+
+/* The move dialog's destination tree. */
+.data-explorer-move-tree {
+  display: flex;
+  flex-direction: column;
+  max-height: 40vh;
+  padding: 4px;
+  overflow-y: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.data-explorer-move-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.data-explorer-move-row:hover:not(:disabled) {
+  background: var(--bg-elevated);
+}
+
+.data-explorer-move-row--selected {
+  background: var(--bg-elevated);
+  box-shadow: inset 3px 0 0 var(--accent, var(--fg));
+}
+
+.data-explorer-move-row:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.data-explorer-move-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ── The app chooser ──────────────────────────────────────────────────── */
+
+.data-explorer-candidates {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.data-explorer-candidate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.data-explorer-candidate:hover:not(:disabled) {
+  background: var(--bg-elevated);
+}
+
+.data-explorer-candidate:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.data-explorer-candidate-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.data-explorer-badge {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--fg-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.data-explorer-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg);
+  font-size: 13px;
+}
+
+/* ── A Resource's properties ──────────────────────────────────────────── */
+
+.data-explorer-properties {
+  display: flex;
+  flex: 0 0 360px;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px 16px 24px;
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.data-explorer-properties--screen {
+  flex: 1;
+  width: 100%;
+  border-left: 0;
+}
+
+.data-explorer-properties-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.data-explorer-properties-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--fg);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.data-explorer-properties-meta {
+  margin: 0;
+  overflow: hidden;
+  color: var(--fg-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.data-explorer-properties-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.data-explorer-panel-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin-left: auto;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg-secondary);
+  cursor: pointer;
+}
+
+.data-explorer-panel-close:hover {
+  background: var(--bg-elevated);
+  color: var(--fg);
+}
+
+.data-explorer-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.data-explorer-facts dt {
+  color: var(--fg-tertiary);
+}
+
+.data-explorer-facts dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.data-explorer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.data-explorer-section h3 {
+  margin: 0;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.data-explorer-muted {
+  margin: 0;
+  color: var(--fg-secondary);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.data-explorer-apps,
+.data-explorer-grants {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.data-explorer-app,
+.data-explorer-grant {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.data-explorer-app-text,
+.data-explorer-grant-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.data-explorer-app-name,
+.data-explorer-grant-subject {
+  overflow: hidden;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.data-explorer-grant-subject,
+.data-explorer-grant-meta {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.data-explorer-app-meta,
+.data-explorer-grant-meta {
+  overflow: hidden;
+  color: var(--fg-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.data-explorer-app-open {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.data-explorer-app-open:hover:not(:disabled) {
+  background: var(--bg-elevated);
+}
+
+.data-explorer-app-open:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.data-explorer-technical {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.data-explorer-technical > summary {
+  padding: 4px 0;
+  color: var(--fg-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.data-explorer-json {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.data-explorer-json summary {
+  color: var(--fg-secondary);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.data-explorer-preview {
+  max-height: 50vh;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--fg);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.data-explorer-preview-note {
+  margin: 0;
+  color: var(--fg-secondary);
+  font-size: 12px;
+}
+
+.data-explorer-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  box-shadow: 0 10px 30px rgb(15 23 42 / 12%);
+}
+
+.data-explorer-dialog h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.data-explorer-dialog p,
+.data-explorer-dialog-list {
+  margin: 0;
+  color: var(--fg-secondary);
+  font-size: 13px;
+}
+
+/* ── The folder tree (wide screens) ───────────────────────────────────── */
+
+.data-explorer-tree {
+  display: flex;
+  flex: 0 0 260px;
+  flex-direction: column;
+  max-width: 260px;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px 6px 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+}
+
+.data-explorer-tree-root,
+.data-explorer-tree-node {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.data-explorer-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.data-explorer-tree-row--current .data-explorer-tree-label {
+  background: var(--bg-elevated);
+  box-shadow: inset 3px 0 0 var(--accent, var(--fg));
+}
+
+.data-explorer-tree-toggle,
+.data-explorer-tree-spacer {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 30px;
+  padding: 0;
+}
+
+.data-explorer-tree-toggle {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg-secondary);
+  cursor: pointer;
+}
+
+.data-explorer-tree-toggle:hover {
+  background: var(--bg-elevated);
+  color: var(--fg);
+}
+
+.data-explorer-tree-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg-secondary);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.data-explorer-tree-label:hover {
+  background: var(--bg-elevated);
+  color: var(--fg);
+}
+
+.data-explorer-tree-label--root {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.data-explorer-tree-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.data-explorer-tree-status {
+  margin: 0;
+  padding: 4px 8px 4px 30px;
+  color: var(--fg-secondary);
+  font-size: 12px;
+}
+
+/* ── Wide screens: the tree, the location and the properties ──────────── */
+
+@media (min-width: 901px) {
+  .data-explorer {
+    flex-direction: column;
+  }
+
+  .data-explorer-topbar {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg);
+  }
+
+  .data-explorer-breadcrumb {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .data-explorer-breadcrumb-home {
+    margin: 0;
+    font: inherit;
+    min-width: 0;
+  }
+
+  .data-explorer-breadcrumb-home .data-explorer-crumb {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .data-explorer-crumb {
+    max-width: 200px;
+    padding: 4px 6px;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--fg-secondary);
+    font: inherit;
+    font-size: 13px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  .data-explorer-crumb:hover {
+    background: var(--bg-elevated);
+    color: var(--fg);
+  }
+
+  .data-explorer-crumb-sep {
+    flex: none;
+    color: var(--fg-tertiary);
+    font-size: 12px;
+  }
+
+  .data-explorer-crumb-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .data-explorer-topbar .data-explorer-search {
+    flex: 0 0 240px;
+    width: 240px;
+  }
+
+  .data-explorer-body {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .data-explorer-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .data-explorer-location {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px 16px 8px;
+  }
+
+  .data-explorer-location-heading {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: var(--fg-secondary);
+  }
+
+  .data-explorer-location-title {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--fg);
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .data-explorer-location-actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .data-explorer-notice,
+  .data-explorer-error {
+    margin: 0 16px 8px;
+  }
+
+  .data-explorer-properties--screen {
+    flex: 1;
+    width: 100%;
+  }
+}
+
+/* Below the wide breakpoint the properties are the phone's own screen. */
+@media (max-width: 900px) {
+  .data-explorer-properties:not(.data-explorer-properties--screen) {
+    flex: 1;
+    width: 100%;
+    border-left: 0;
+  }
+}

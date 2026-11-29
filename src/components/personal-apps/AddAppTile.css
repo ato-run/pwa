@@ -1,0 +1,61 @@
+/* The add tile's own additions to the grid.
+ *
+ * The tile's box, + glyph, label, hover and focus are the grid's existing
+ * `.app-tile-add` / `.app-tile-add-glyph` rules — it is meant to be read as
+ * one more app in the row. What is new here is only the menu it opens, and the
+ * box that anchors that menu to the tile. */
+.app-tile-add-wrap {
+  position: relative;
+}
+
+.app-tile-add-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 176px;
+  max-width: min(280px, calc(100vw - 24px));
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.16);
+}
+
+.app-tile-add-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.app-tile-add-menu-item:hover {
+  background: var(--surface-hover);
+}
+
+.app-tile-add-menu-item:focus-visible {
+  outline: none;
+  background: var(--surface-hover);
+  box-shadow: var(--ato-focus-ring, 0 0 0 2px var(--focus-ring));
+}
+
+.app-tile-add-menu-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

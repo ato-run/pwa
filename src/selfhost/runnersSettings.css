@@ -1,0 +1,340 @@
+/* Settings -> 実行環境: the host administrator's Runner list and one Runner.
+ *
+ * Both screens draw inside the shared settings column. The list is one compact
+ * row per device, with no capability strings and no actions: a row is a place,
+ * and the operations live in the detail screen's header menu. */
+
+.runners-page-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.runners-page-heading .settings-page-heading {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.runners-page-heading > .settings-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.runners-list {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  overflow: hidden;
+  margin: 18px 0;
+}
+
+.runners-list--revoked {
+  margin: 0;
+}
+
+.runners-revoked {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin: 18px 0;
+}
+
+.runner-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--mono-100);
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.runner-row:last-child {
+  border-bottom: 0;
+}
+
+.runner-row:hover {
+  background: var(--surface-hover);
+}
+
+.runner-row:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: -2px;
+}
+
+.runner-row-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-sm);
+  background: var(--mono-100);
+  color: var(--fg-secondary);
+}
+
+.runner-row-body {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.runner-row-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.runner-row-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.runner-row-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-secondary);
+  font-size: 12px;
+}
+
+.runner-row-platform {
+  color: var(--fg-secondary);
+  font-size: 12px;
+}
+
+.runner-row-running {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: 0 0 auto;
+  line-height: 1.15;
+}
+
+.runner-row-running strong {
+  font-size: 16px;
+}
+
+.runner-row-running span {
+  color: var(--fg-secondary);
+  font-size: 11px;
+}
+
+.runner-row-chevron {
+  flex: 0 0 auto;
+  color: var(--fg-secondary);
+}
+
+.runners-connect {
+  margin: 20px 0;
+}
+
+.runner-detail-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+
+.runner-detail-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg-secondary);
+  font-size: 13px;
+}
+
+.runner-menu {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.runner-menu-button {
+  min-width: 40px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.runner-menu-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  display: grid;
+  gap: 2px;
+  min-width: 260px;
+  max-width: min(360px, 90vw);
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  box-shadow: 0 8px 28px #0000001f;
+}
+
+.runner-menu-list button {
+  display: block;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.runner-menu-list button:hover:not(:disabled) {
+  background: var(--mono-100);
+}
+
+.runner-menu-list button:disabled {
+  color: var(--fg-secondary);
+  cursor: default;
+}
+
+.runner-menu-list .runner-menu-danger {
+  color: var(--danger);
+}
+
+.runner-runs {
+  display: grid;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.runner-run-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--mono-100);
+}
+
+.runner-run-row:last-child {
+  border-bottom: 0;
+}
+
+.runner-run-main {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.runner-run-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.runner-run-meta {
+  color: var(--fg-secondary);
+  font-size: 12px;
+}
+
+.runner-run-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 auto;
+}
+
+.runner-run-open {
+  margin: 0;
+}
+
+.runner-facts {
+  display: grid;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.runner-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--mono-100);
+}
+
+.runner-facts > div:last-child {
+  border-bottom: 0;
+}
+
+.runner-facts dt {
+  flex: 0 0 auto;
+  color: var(--fg-secondary);
+  font-size: 13px;
+}
+
+.runner-facts dd {
+  margin: 0;
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.runner-id {
+  margin-right: 10px;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+}
+
+.runner-capabilities {
+  display: grid;
+  gap: 18px;
+}
+
+.runner-capability-group h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+}
+
+.runner-capability-group ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.runner-capability-group li {
+  color: var(--fg-secondary);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.runner-dialog-apps {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .runner-run-row {
+    flex-wrap: wrap;
+  }
+}

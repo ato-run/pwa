@@ -1,0 +1,105 @@
+{
+  "contract_version": "1",
+  "canonical_web_wins": {
+    "surface_contract_version": "1",
+    "surface": {
+      "descriptor": {
+        "kind": "web",
+        "profile": "ato.web-surface.v1",
+        "surface_id": "surface-web-1",
+        "embed_policy": "sandboxed"
+      },
+      "access": {
+        "connect_url": "https://surface.example.test/",
+        "expires_at": "2026-07-14T01:00:00.000Z",
+        "generation": 2
+      }
+    },
+    "app_url": "https://legacy-must-not-win.example.test/",
+    "embed_policy": "trusted_ato_capsule",
+    "app_expires_at": "2026-07-14T02:00:00.000Z"
+  },
+  "canonical_pixel": {
+    "surface_contract_version": "1",
+    "surface": {
+      "descriptor": {
+        "kind": "pixel_stream",
+        "profile": "ato.pixel-stream.v1",
+        "surface_id": "surface-pixel-1",
+        "transport": "rfb_websocket",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "capabilities": {
+          "pointer": true,
+          "keyboard": "us",
+          "clipboard": false,
+          "file_transfer": false,
+          "audio": false,
+          "accessibility": "pixel_only",
+          "max_fps": 30
+        }
+      },
+      "access": {
+        "connect_url": "wss://surface.example.test/__ato/surface",
+        "auth_exchange_url": "https://surface.example.test/__ato/surface/access",
+        "expires_at": "2026-07-14T01:00:00.000Z",
+        "generation": 3
+      }
+    }
+  },
+  "canonical_terminal": {
+    "surface_contract_version": "1",
+    "surface": {
+      "descriptor": {
+        "kind": "terminal",
+        "profile": "ato.terminal-surface.v1",
+        "surface_id": "surface-terminal-1",
+        "transport": "terminal_websocket",
+        "capabilities": {
+          "input": true,
+          "resize": true,
+          "clipboard": false,
+          "file_transfer": false,
+          "recording": false,
+          "encoding": "utf-8"
+        }
+      },
+      "access": {
+        "connect_url": "wss://terminal.example.test/__ato/surface",
+        "auth_exchange_url": "https://terminal.example.test/__ato/surface/access",
+        "expires_at": "2026-07-14T01:00:00.000Z",
+        "generation": 4
+      }
+    }
+  },
+  "legacy_web_when_absent": {
+    "app_url": "https://legacy.example.test/",
+    "embed_policy": "external_only",
+    "app_expires_at": "2026-07-14T01:00:00.000Z"
+  },
+  "malformed_canonical": {
+    "surface_contract_version": "1",
+    "surface": {
+      "descriptor": null
+    },
+    "app_url": "https://must-not-fallback.example.test/"
+  },
+  "unknown_canonical": {
+    "surface_contract_version": "1",
+    "surface": {
+      "descriptor": {
+        "kind": "future_surface",
+        "profile": "ato.future-surface.v1",
+        "surface_id": "surface-future-1"
+      },
+      "access": {
+        "connect_url": "https://future.example.test/",
+        "expires_at": "2026-07-14T01:00:00.000Z",
+        "generation": 1
+      }
+    },
+    "app_url": "https://must-not-fallback.example.test/"
+  }
+}

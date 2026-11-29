@@ -1,0 +1,116 @@
+/* Settings -> Administration -> Apps: one app per row.
+ *
+ * The row is the shared .settings-action-row — details left, controls right —
+ * and its controls were one un-wrapping flex line of shrinkable buttons. In
+ * a ~1000px window the settings column cannot hold "メンバーを追加" and its
+ * neighbours beside the details, so every button shrank to its narrowest
+ * column (one CJK character per line) and spilled past the content edge.
+ *
+ * Here the row wraps: details keep a readable measure, and the controls move
+ * under them as whole controls when the row cannot hold both. Nothing in this
+ * file is used outside the administration screens. */
+.settings-admin-app-row {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.settings-admin-app-row .settings-admin-app-details {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.settings-admin-app-row .settings-admin-app-actions {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-content: flex-start;
+  gap: 8px 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+/* A control is never squeezed: it keeps its label on one line and wraps as a
+   whole to the next row instead of one character per line. */
+.settings-admin-app-row .settings-admin-app-actions > * {
+  flex: 0 0 auto;
+  max-width: 100%;
+  white-space: nowrap;
+}
+/* The account and team pickers are controls in that same row, not full-width
+   form fields (which is what .settings-input alone makes them). */
+.settings-admin-app-row .settings-admin-app-actions > .settings-input {
+  flex: 0 1 180px;
+  width: auto;
+  min-width: 120px;
+  max-width: 100%;
+}
+@media (max-width: 1180px) {
+  /* Narrow: the controls start a new line under the app's details. */
+  .settings-admin-app-row .settings-admin-app-actions {
+    flex-basis: 100%;
+  }
+}
+
+/* Settings -> Administration -> Accounts -> Create account.
+ *
+ * The fields sit left-aligned in a wrapping row (the shared
+ * .settings-inline-actions spreads its children apart), each label directly
+ * above its input with enough space that the focused input's outline stays off
+ * the label. An App's checkbox sits beside its name, and the line saying what
+ * choosing that App does with the address sits under the row. */
+.settings-create-account-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 12px 0;
+}
+.settings-create-account-field {
+  display: grid;
+  gap: 8px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.settings-create-account .settings-create-account-hint {
+  display: block;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.settings-create-account-apps {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.settings-create-account-app {
+  display: grid;
+  gap: 4px;
+}
+.settings-create-account-app-choice {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+}
+.settings-create-account .settings-create-account-app-rule {
+  display: block;
+  margin: 0 0 0 22px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+/* The invitation choice sits under the Apps, with its reason directly under
+   the checkbox when the address cannot receive the message yet. */
+.settings-create-account-invite {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0;
+}
+
+/* The invitation result: the sentence that says a message went out, and the
+   setup-code alternative beside it. It wraps like an administration row. */
+.settings-invitation {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.settings-invitation .settings-description {
+  flex: 1 1 320px;
+  min-width: 0;
+  margin: 0;
+}

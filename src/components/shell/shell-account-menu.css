@@ -1,0 +1,39 @@
+/*
+ * The account (avatar) menu: the identity block, its rows and the Appearance
+ * and Language submenus. ShellHeader.tsx renders it for every distribution.
+ */
+
+/* Appearance (Light / Dark / System). */
+.account-menu-theme { min-height: 40px !important; }
+.account-menu-theme > span:nth-child(2) { flex: 1; }
+.account-menu-theme-radio { width: 16px; height: 16px; flex: none; border: 1.5px solid var(--border-strong); border-radius: 50%; }
+.account-menu-theme[aria-checked="true"] .account-menu-theme-radio { border: 5px solid var(--fg); }
+
+/* Language, the same select as Settings at full menu width. */
+.account-menu-language { display: grid; padding: 2px 0 8px; }
+.account-menu-language .language-select { padding: 2px 16px 0; }
+.account-menu-language .language-select select { width: 100%; max-width: none; font-size: 14px; }
+.account-menu-language [role="alert"] { display: block; padding: 4px 0 0; color: var(--danger, #c0392b); font-size: 12px; }
+
+/* One column, one row rhythm: Settings / Runners / Sign out are plain rows;
+   Appearance and Language show their current value and open a submenu in
+   place. One compact panel (44px rows, 18px icons, 16px corners), never
+   wider than the viewport. */
+.gallery-avatar-menu .gallery-account-menu { width: 320px; max-width: calc(100vw - 16px); min-width: 0; gap: 2px; padding: 8px; border-radius: 16px; }
+.gallery-account-menu .account-menu-item { min-height: 44px; gap: 12px; padding: 0 12px; }
+.gallery-account-menu .account-menu-item > svg:first-child { width: 18px; height: 18px; flex: 0 0 18px; }
+.gallery-account-menu .account-menu-item:focus-visible { outline: none; box-shadow: var(--ato-focus-ring, 0 0 0 2px var(--accent, #4f8cff)); }
+.gallery-account-menu .account-menu-separator { margin: 4px 4px; }
+.gallery-account-menu .account-menu-identity { flex-direction: row; align-items: center; gap: 12px; padding: 8px 8px 12px; }
+.account-menu-identity-avatar { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; overflow: hidden; border-radius: 50%; background: var(--ato-surface-subtle, var(--bg-elevated)); color: var(--fg); font-size: 15px; font-weight: 600; }
+.account-menu-identity-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.account-menu-identity-text { display: grid; gap: 2px; min-width: 0; }
+.gallery-account-menu .account-menu-identity-name { color: var(--fg); font-size: 15px; font-weight: 650; }
+.gallery-account-menu .account-menu-identity-email { color: var(--fg-secondary); font-size: 12.5px; }
+.account-menu-item-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-menu-value { max-width: 124px; flex: none; overflow: hidden; color: var(--fg-secondary); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.account-menu-chevron { flex: none; color: var(--fg-secondary); }
+.account-menu-back { color: var(--fg-secondary); }
+.account-menu-submenu { display: grid; padding: 0; }
+.account-menu-submenu .account-menu-item { min-height: 42px; }
+.account-menu-theme > .account-menu-item-label { flex: 1; }

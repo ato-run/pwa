@@ -1,0 +1,9 @@
+/*
+ * The blank while an account route resolves: deliberately draws nothing, and
+ * only reserves the page height so the shell does not jump when the screen
+ * mounts. AccountRoutes (core) renders it, so the rule lives with this route
+ * instead of with the hosted landing page, its old only importer.
+ */
+.landing-resolve {
+  min-height: 60vh;
+}

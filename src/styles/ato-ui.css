@@ -1,0 +1,298 @@
+/* ato.run UI foundation — "a quiet frame for colourful apps".
+ *
+ * White and navy carry legibility; pastel coral is reserved for selection and
+ * brand accents. The colour on the page belongs to the listed apps' icons and
+ * screenshots, so chrome stays neutral.
+ *
+ * Unlayered on purpose: these component rules sit above the legacy
+ * `globals` layer, so a control opts in by class (`ato-button`, `ato-chip`,
+ * `ato-segmented`, `ato-search`) instead of per-screen overrides. */
+:root {
+  /* Colour roles */
+  --ato-navy: #202b49;
+  --ato-navy-hover: #2c3a60;
+  --ato-ink: #1b2440;
+  --ato-ink-secondary: #5a6480;
+  --ato-ink-tertiary: #8a93ab;
+  --ato-surface: #ffffff;
+  --ato-surface-subtle: #f5f7fa;
+  --ato-line: #d7dee8;
+  --ato-line-soft: #dde4ed;
+  --ato-line-card: #e6ebf2;
+  --ato-line-strong: #c5cfdc;
+  --ato-accent: #ff8ca0;
+  --ato-accent-strong: #f0506e;
+  --ato-accent-soft: #fff1f4;
+  --ato-accent-soft-hover: #ffe5eb;
+  --ato-accent-line: #f4c8d2;
+  --ato-focus-ring: 0 0 0 3px rgba(240, 80, 110, 0.32);
+  /* Text and icons drawn on a navy/ink fill (primary buttons, Publish). */
+  --ato-on-navy: #ffffff;
+  /* Outline of an interactive control (chips) where a card line would be too faint. */
+  --ato-line-control: #e6ebf2;
+  /* Pale content-type tints (Discover badges): never a large colour field. */
+  --ato-tint-bug: #fff1e3;
+  --ato-tint-bug-ink: #8a4a10;
+  --ato-tint-continue: #e8f1ff;
+  --ato-tint-continue-ink: #1f4f8f;
+  --ato-tint-ai: #f1ebff;
+  --ato-tint-ai-ink: #57379a;
+
+  /* Spacing scale (4/8/12/16/24/32) */
+  --ato-space-1: 4px;
+  --ato-space-2: 8px;
+  --ato-space-3: 12px;
+  --ato-space-4: 16px;
+  --ato-space-6: 24px;
+  --ato-space-8: 32px;
+  --ato-space-12: 48px;
+  --ato-section-gap: var(--ato-space-8);
+  --ato-heading-gap: var(--ato-space-4);
+  --ato-card-gap: var(--ato-space-3);
+
+  /* Radius roles: every control 12, cards and panels 20; only category chips
+     and avatars are fully round. */
+  --ato-radius-control: 12px;
+  --ato-radius-panel: 20px;
+  --ato-radius-full: 999px;
+  /* App icons of 32px and below. */
+  --ato-radius-icon-sm: 6px;
+
+  /* Type scale: body 16 / small 14; card 18, section 24, hero 32 → 48. */
+  --ato-text-body: 16px;
+  --ato-text-small: 14px;
+  --ato-text-card: 18px;
+  --ato-text-section: 24px;
+  --ato-text-hero: clamp(32px, 3.6vw, 48px);
+
+  /* Content width shared by every Discover section on wide screens. */
+  --ato-content-max: 1320px;
+
+  /* Cards are drawn by a thin border; elevation stays a hint. */
+  --ato-shadow-card-hover: 0 6px 18px rgba(27, 36, 64, 0.08);
+  --ato-transition: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Minimum touch target; visually smaller controls extend their hit area. */
+  --ato-tap: 44px;
+}
+
+/* Dark theme: the same roles on neutral dark surfaces. The primary fill
+   turns light so it still reads as the strongest control. */
+:root[data-theme="dark"] {
+  --ato-navy: #e8ecf4;
+  --ato-navy-hover: #ffffff;
+  --ato-on-navy: #080808;
+  --ato-nav-current: #292929;
+  --ato-chip-current: #1d2a44;
+  --ato-chip-current-line: #3b5487;
+  --ato-chip-current-ink: #dbe6ff;
+  --ato-ink: #f5f5f5;
+  /* Descriptions and action labels a step above tertiary (stats, notes). */
+  --ato-ink-secondary: #c2c2c2;
+  --ato-ink-tertiary: #a3a3a3;
+  /* Cards sit one step above the #080808 page so a card reads as a surface;
+     its line separates it from the page and from neighbours. */
+  --ato-surface: #141414;
+  --ato-surface-subtle: #1c1c1c;
+  --ato-line: #707070;
+  --ato-line-soft: #505050;
+  --ato-line-card: #454545;
+  --ato-line-strong: #909090;
+  /* Control outlines keep 3:1 against the page and a card (WCAG 1.4.11). */
+  --ato-line-control: #707070;
+  --ato-accent: #ff8ca0;
+  --ato-accent-strong: #ff7896;
+  --ato-accent-soft: #3a2230;
+  --ato-accent-soft-hover: #4a2a3b;
+  --ato-accent-line: #d0668a;
+  --ato-focus-ring: 0 0 0 3px rgba(255, 120, 150, 0.45);
+  --ato-shadow-card-hover: 0 6px 18px rgba(0, 0, 0, 0.4);
+  --ato-tint-bug: #3d2a17;
+  --ato-tint-bug-ink: #ffc58f;
+  --ato-tint-continue: #1b2b45;
+  --ato-tint-continue-ink: #a9c9ff;
+  --ato-tint-ai: #2c2342;
+  --ato-tint-ai-ink: #d2c0ff;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+.ato-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ato-space-2);
+  height: 40px;
+  min-height: 0;
+  padding: 0 var(--ato-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--ato-radius-control);
+  font: 600 14px/1 var(--font-sans, inherit);
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--ato-transition), border-color var(--ato-transition), color var(--ato-transition), box-shadow var(--ato-transition), transform var(--ato-transition);
+}
+/* Pressed feedback; a 1px shift, not a scale, so labels never blur. */
+.ato-button:active:not(:disabled) { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) { .ato-button:active:not(:disabled) { transform: none; } }
+/* 40px controls keep a 44px hit area. */
+/* Pseudo hit areas are measured from the padding box, so each inset adds the 1px border. */
+.ato-button::before { content: ""; position: absolute; inset: -3px -1px; }
+.ato-button svg { flex: 0 0 auto; }
+.ato-button:focus-visible { outline: none; box-shadow: var(--ato-focus-ring); }
+.ato-button:disabled, .ato-button[aria-disabled="true"] { opacity: 0.45; cursor: default; pointer-events: none; }
+.ato-button[aria-busy="true"] { cursor: progress; }
+.ato-button[aria-busy="true"] > svg { animation: ato-spin 1s linear infinite; }
+
+.ato-button--primary {
+  height: 44px;
+  gap: 10px;
+  padding: 0 20px;
+  background: var(--ato-navy);
+  color: var(--ato-on-navy);
+  font-size: 15px;
+}
+.ato-button--primary::before { inset: -1px; }
+.ato-button--primary svg { width: 18px; height: 18px; color: var(--ato-accent); }
+.ato-button--primary:hover { background: var(--ato-navy-hover); }
+
+/* outline: a quiet action next to rich media (Featured Run). */
+.ato-button--outline {
+  background: transparent;
+  border-color: var(--ato-ink);
+  color: var(--ato-ink);
+}
+.ato-button--outline:hover { background: var(--ato-surface-subtle); }
+.ato-button--outline svg { width: 16px; height: 16px; }
+
+.ato-button--secondary {
+  background: var(--ato-surface);
+  border-color: var(--ato-line);
+  color: var(--ato-ink);
+}
+.ato-button--secondary:hover { background: var(--ato-surface-subtle); border-color: var(--ato-line-strong); }
+
+/* soft: coral tint for a secondary action on an app (Open). */
+.ato-button--soft {
+  background: var(--ato-accent-soft);
+  border-color: var(--ato-accent-line);
+  color: var(--ato-navy);
+}
+.ato-button--soft svg { width: 16px; height: 16px; }
+.ato-button--soft:hover { background: var(--ato-accent-soft-hover); }
+
+/* quiet: transparent until hovered. */
+.ato-button--quiet { background: transparent; color: var(--ato-ink-secondary); }
+.ato-button--quiet:hover { background: var(--ato-surface-subtle); color: var(--ato-ink); }
+
+.ato-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ato-tap);
+  color: var(--ato-ink-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.ato-link:hover { color: var(--ato-ink); text-decoration: underline; text-underline-offset: 3px; }
+.ato-link:focus-visible { outline: none; box-shadow: var(--ato-focus-ring); }
+
+/* ── Chips ───────────────────────────────────────────────────────────── */
+.ato-chip {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-height: 0;
+  padding: 0 var(--ato-space-4);
+  border: 1px solid var(--ato-line-control);
+  border-radius: var(--ato-radius-full);
+  background: var(--ato-surface);
+  color: var(--ato-ink-secondary);
+  font: 500 14px/1 var(--font-sans, inherit);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--ato-transition), border-color var(--ato-transition), color var(--ato-transition);
+}
+.ato-chip::before { content: ""; position: absolute; inset: -5px -1px; }
+.ato-chip:hover { background: var(--ato-surface-subtle); color: var(--ato-ink); }
+:root[data-theme="dark"] .ato-chip:hover:not([aria-pressed="true"]) { border-color: var(--ato-line-strong); }
+.ato-chip[aria-pressed="true"] { background: var(--ato-accent-soft); border-color: var(--ato-accent-line); color: var(--ato-navy); font-weight: 600; }
+.ato-chip:focus-visible { outline: none; box-shadow: var(--ato-focus-ring); }
+.ato-chip:disabled { opacity: 0.45; cursor: default; }
+
+/* ── Segmented icon toggle (view switch) ─────────────────────────────── */
+.ato-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--ato-line-card);
+  border-radius: var(--ato-radius-control);
+  background: var(--ato-surface-subtle);
+}
+.ato-segmented > button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ato-ink-tertiary);
+  cursor: pointer;
+  transition: background var(--ato-transition), color var(--ato-transition);
+}
+.ato-segmented > button::before { content: ""; position: absolute; inset: -4px -2px; }
+.ato-segmented > button:hover { color: var(--ato-ink); }
+.ato-segmented > button[aria-pressed="true"] { background: var(--ato-surface); border-color: var(--ato-accent-line); color: var(--ato-navy); box-shadow: 0 1px 2px rgba(27, 36, 64, 0.08); }
+.ato-segmented > button:focus-visible { outline: none; box-shadow: var(--ato-focus-ring); }
+.ato-segmented > button:disabled { opacity: 0.45; cursor: default; }
+
+/* ── Select styled as a compact control ──────────────────────────────── */
+.ato-select {
+  height: 44px;
+  padding: 0 36px 0 var(--ato-space-3);
+  border: 1px solid var(--ato-line-card);
+  border-radius: var(--ato-radius-control);
+  background: var(--ato-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23202b49' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color: var(--ato-ink);
+  font: 500 14px/1 var(--font-sans, inherit);
+  appearance: none;
+  cursor: pointer;
+}
+.ato-select:hover { border-color: var(--ato-line); }
+.ato-select:focus-visible { outline: none; box-shadow: var(--ato-focus-ring); }
+
+/* ── Search field ────────────────────────────────────────────────────── */
+.ato-search { position: relative; }
+.ato-search > svg { position: absolute; top: 50%; left: var(--ato-space-4); width: 20px; height: 20px; transform: translateY(-50%); color: var(--ato-ink-secondary); pointer-events: none; }
+.ato-search > input {
+  width: 100%;
+  height: 48px;
+  min-height: 0;
+  padding: 0 var(--ato-space-4) 0 calc(var(--ato-space-4) + 20px + var(--ato-space-3));
+  border: 1px solid var(--ato-line-soft);
+  border-radius: var(--ato-radius-control);
+  background: var(--ato-surface);
+  color: var(--ato-ink);
+  font: 400 15px/1.2 var(--font-sans, inherit);
+  transition: border-color var(--ato-transition), box-shadow var(--ato-transition);
+}
+.ato-search > input::placeholder { color: var(--ato-ink-tertiary); }
+.ato-search > input:hover { border-color: var(--ato-line); }
+.ato-search > input:focus { outline: none; }
+.ato-search > input:focus-visible { border-color: var(--ato-accent-strong); box-shadow: var(--ato-focus-ring); }
+
+/* ── Section heading ─────────────────────────────────────────────────── */
+.ato-section-title { margin: 0; color: var(--ato-ink); font-size: var(--ato-text-section); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+
+@keyframes ato-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ato-button[aria-busy="true"] > svg { animation: none; } }

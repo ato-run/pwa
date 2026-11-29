@@ -1,0 +1,329 @@
+@import "./settings/settings.css";
+.mcp-permission-filters {
+  margin: 28px 0 20px;
+}
+.permission-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--fg-tertiary);
+}
+.permission-search input {
+  width: 100%;
+  background: none;
+  border: 0;
+  color: var(--fg);
+  font:
+    14px Inter,
+    sans-serif;
+  outline: none;
+}
+.permission-search:focus-within {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+.permission-filter-tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.permission-filter-tabs button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--fg-secondary);
+  background: transparent;
+  font:
+    500 12px Inter,
+    sans-serif;
+  cursor: pointer;
+}
+.permission-filter-tabs button[aria-pressed="true"] {
+  background: var(--bg-elevated);
+  color: var(--fg);
+}
+.permission-filter-tabs span {
+  margin-left: 7px;
+  color: var(--fg-tertiary);
+  font-size: 11px;
+}
+.permission-list-heading {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  padding: 12px 32px 12px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg-tertiary);
+  font-size: 11px;
+}
+.mcp-permission-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 190px 17px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+}
+.mcp-permission-row:hover {
+  background: var(--bg-elevated);
+}
+.permission-app-initial {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--bg-elevated);
+  border-radius: 9px;
+  font:
+    500 18px Outfit,
+    sans-serif;
+}
+.permission-app-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.permission-app-name strong {
+  font:
+    500 13px Inter,
+    sans-serif;
+}
+.permission-app-name small {
+  display: block;
+  margin-top: 4px;
+  color: var(--fg-tertiary);
+  font-size: 11px;
+}
+.permission-badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 4px 8px;
+  background: var(--bg-elevated);
+  border-radius: 5px;
+  font:
+    500 11px/1.5 Inter,
+    sans-serif;
+  color: var(--fg-secondary);
+}
+.permission-badge--no {
+  background: transparent;
+  color: var(--fg-tertiary);
+  padding-left: 0;
+}
+.permission-list-count {
+  text-align: right;
+}
+.mcp-permission-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.mcp-permission-identity strong {
+  font:
+    600 18px Outfit,
+    sans-serif;
+}
+.mcp-permission-identity p {
+  font-size: 12px;
+  color: var(--fg-secondary);
+  margin: 5px 0 0;
+}
+.permission-shared-notice {
+  display: flex;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 20px 0 28px;
+}
+.permission-shared-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.permission-shared-notice strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.permission-shared-notice p {
+  color: var(--fg-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 6px 0 0;
+}
+.permission-editor-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  margin-bottom: 28px;
+}
+.permission-options {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.permission-options legend,
+.permission-impact h2 {
+  font:
+    600 16px Outfit,
+    sans-serif;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.mcp-level {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  margin-bottom: 9px;
+  cursor: pointer;
+}
+.mcp-level:has(input:checked) {
+  border-color: var(--fg);
+  background: var(--bg-elevated);
+}
+.mcp-level input {
+  margin: 3px 0 0;
+  accent-color: var(--fg);
+}
+.mcp-level strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+.mcp-level small {
+  display: block;
+  color: var(--fg-secondary);
+  font-size: 11px;
+  line-height: 1.65;
+  margin-top: 5px;
+}
+.permission-current {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--fg-tertiary);
+  font-size: 10px;
+}
+.permission-impact ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+.permission-impact li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 6px 0;
+  font-size: 12px;
+}
+.permission-impact li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.permission-impact .is-unavailable {
+  color: var(--fg-tertiary);
+}
+.permission-delta {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 20px;
+}
+.permission-delta h3 {
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+.permission-delta--removed {
+  color: #bd6555;
+}
+.permission-exception {
+  font-size: 12px;
+  color: var(--fg-secondary);
+  line-height: 1.7;
+}
+.mcp-permission-editor details {
+  font-size: 12px;
+  color: var(--fg-secondary);
+}
+.mcp-permission-editor summary {
+  cursor: pointer;
+  padding: 12px 0;
+  color: var(--fg);
+}
+.permission-operation {
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+}
+.permission-operation small {
+  display: block;
+  margin-top: 4px;
+}
+.permission-operation p {
+  line-height: 1.6;
+}
+.permission-technical {
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+}
+.permission-technical dl {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 8px;
+}
+.permission-technical dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: monospace;
+}
+.mcp-permission-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+@media (max-width: 1050px) {
+  .permission-editor-columns {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .permission-list-heading {
+    display: none;
+  }
+  .mcp-permission-row {
+    grid-template-columns: 36px minmax(0, 1fr) 17px;
+    gap: 6px 12px;
+    min-height: 90px;
+  }
+  .permission-app-initial {
+    grid-row: 1 / 3;
+  }
+  .mcp-permission-row .permission-badge {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .mcp-permission-row > svg {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+  .permission-filter-tabs button {
+    min-height: 40px;
+  }
+  .mcp-level {
+    padding: 16px 14px;
+  }
+  .permission-options strong {
+    font-size: 13px;
+  }
+  .mcp-level small {
+    font-size: 12px;
+  }
+}
